@@ -1032,28 +1032,45 @@ async def before_tool_execute(self, ctx, *, call, tool_def, args):
     </aside>
   </section>
 
-  <section class="slide guard-next" data-q="5 · who may do what?">
+
+  <!-- @Guard as a flow (2026-12-03); the text version is in the extras -->
+  <section class="slide guard-visual" data-q="5 · who may do what?">
     <h2>Judgement, by a team member</h2>
-    <div class="guard-q">
-      <div class="guard-agent">@Guard<span>today: gpt-6-luna<br>later: a decision model - one card<br>no tools · typed questions</span></div>
-      <ul>
-        <li class="step"><b>the message, before @Intake’s model</b><span>arrange · memory · greeting · <em>other</em> - other is answered from code, never read by the model with tools</span></li>
-        <li class="step"><b>the answer, before the person</b><span>meeting · <em>other</em> - other goes back once with <code>ModelRetry</code>, then the card’s sentence</span></li>
-        <li class="step guard-ex"><span>“do not need a meeting, just search for a good restaurant”</span><span class="chip refused">refused</span> <span>“I can only help arrange a meeting and remember how you like to meet.”</span></li>
-      </ul>
+    <p class="gv-who"><b>@Guard</b> - a model with no tools, that only picks an answer</p>
+    <div class="gv-flow">
+      <div class="gv-col"><div class="gv-node person">person</div></div>
+      <div class="gv-arrow">→</div>
+      <div class="gv-col">
+        <div class="gv-check"><span>@Guard</span>about the meeting?</div>
+        <div class="gv-no step"><i>no ↓</i><div class="gv-stop">a fixed sentence<span>the model never sees it</span></div></div>
+      </div>
+      <div class="gv-arrow">→<small>yes</small></div>
+      <div class="gv-col"><div class="gv-node model">@Intake’s model</div></div>
+      <div class="gv-arrow">→</div>
+      <div class="gv-col">
+        <div class="gv-check"><span>@Guard</span>about the meeting?</div>
+        <div class="gv-no step"><i>no ↓</i><div class="gv-stop">back to the model, once<span>still no: a fixed sentence</span></div></div>
+      </div>
+      <div class="gv-arrow">→<small>yes</small></div>
+      <div class="gv-col"><div class="gv-node person">person</div></div>
     </div>
-    <p class="takeaway step">Code checks what code can know; @Guard judges what needs judgement; neither is the model that acts.</p>
+    <div class="gv-ex step">
+      <span class="q">“do not need a meeting, just search for a good restaurant”</span>
+      <span class="chip refused">refused</span>
+      <span>“I can only help arrange a meeting and remember how you like to meet.”</span>
+    </div>
+    <p class="takeaway step">@Guard judges what needs judgement - and it is not the model that acts.</p>
     <aside class="notes">
       Built for this talk, on what akgentic has today. In a rehearsal the planner was asked for
       a restaurant; the person said no meeting, and the model answered anyway, from general
-      knowledge - its prompt said meetings only. Now @Guard, a member of the chat team, answers
-      two typed questions: is this message about the meeting, before @Intake's model reads it;
-      and does this answer help with something else, before the person reads it. Pick-ones, no
-      free text - the shape a decision model answers, so when akgentic can run one, only the
-      model card changes. An evaluation set of 39 cases found the guard stricter than the
-      planner on the first message; one paragraph in the prompt fixed it - 39 out of 39. Two
-      short extra model calls per turn, about a second each. Next: the lunch order against the
-      diets we remember, and what may be remembered at all.
+      knowledge - its prompt said meetings only. Now @Guard, a member of the chat team, checks
+      twice. Before @Intake's model reads the message: is it about the meeting? If not, code
+      answers with a fixed sentence - the model never sees it. And before the person reads the
+      answer: does it help with something else? Then it goes back to the model once, and if it
+      is still off, the fixed sentence. @Guard picks from a short list, no free text - today on
+      gpt-6-luna; when akgentic can run a decision model, only the model card changes. An
+      evaluation set of 39 cases: 39 out of 39. Two short extra model calls per turn, about a
+      second each.
     </aside>
   </section>
 
@@ -1500,6 +1517,32 @@ dataset.add_evaluator(ToolEvidenceContainsTerms(
       without the others. Anthropic
       says it as: group work by the context it needs, not by the kind of work. In the sample, each
       agent owns one service and its tools - one bounded context each.
+    </aside>
+  </section>
+
+  <!-- In the extras since 2026-12-03: the text version of the @Guard slide, replaced by the flow -->
+  <section class="slide guard-next" data-q="5 · who may do what?">
+    <h2>Judgement, by a team member</h2>
+    <div class="guard-q">
+      <div class="guard-agent">@Guard<span>today: gpt-6-luna<br>later: a decision model - one card<br>no tools · typed questions</span></div>
+      <ul>
+        <li class="step"><b>the message, before @Intake’s model</b><span>arrange · memory · greeting · <em>other</em> - other is answered from code, never read by the model with tools</span></li>
+        <li class="step"><b>the answer, before the person</b><span>meeting · <em>other</em> - other goes back once with <code>ModelRetry</code>, then the card’s sentence</span></li>
+        <li class="step guard-ex"><span>“do not need a meeting, just search for a good restaurant”</span><span class="chip refused">refused</span> <span>“I can only help arrange a meeting and remember how you like to meet.”</span></li>
+      </ul>
+    </div>
+    <p class="takeaway step">Code checks what code can know; @Guard judges what needs judgement; neither is the model that acts.</p>
+    <aside class="notes">
+      Built for this talk, on what akgentic has today. In a rehearsal the planner was asked for
+      a restaurant; the person said no meeting, and the model answered anyway, from general
+      knowledge - its prompt said meetings only. Now @Guard, a member of the chat team, answers
+      two typed questions: is this message about the meeting, before @Intake's model reads it;
+      and does this answer help with something else, before the person reads it. Pick-ones, no
+      free text - the shape a decision model answers, so when akgentic can run one, only the
+      model card changes. An evaluation set of 39 cases found the guard stricter than the
+      planner on the first message; one paragraph in the prompt fixed it - 39 out of 39. Two
+      short extra model calls per turn, about a second each. Next: the lunch order against the
+      diets we remember, and what may be remembered at all.
     </aside>
   </section>
 

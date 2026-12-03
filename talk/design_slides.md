@@ -103,7 +103,8 @@ The about slide uses the bio from the DevPulse page and the old deck, and the Yu
 | 37-38 | live: the planner, the console |
 | 39 | talk to the planner: `@Intake` |
 | 40-41 | 4 - memory: one item and its fields; who sees what (the other two moved to the extras 2026-11-25) |
-| 42-44 | 5 - guardrails: a check before the call; the twelve soups (code and a live run); `@Guard` keeping the chat to meetings |
+| 42-43 | 5 - guardrails: a check before the call; the twelve soups (code and a live run) |
+| 44 | 5 - `@Guard` keeping the chat to meetings, as a flow: person, @Guard, @Intake's model, @Guard, person; the two "no" paths in red, then the restaurant example (2026-12-03; the text version is in the extras) |
 | 45-46 | 5 - security: who is the agent, when it calls? (as the person, as itself, on behalf of - one short line each, 2026-11-25); in a team, rights travel with messages ([`design_security_slides.md`](design_security_slides.md)) |
 | 47-48 | live again: the planner (with the guard refusing a restaurant), the console |
 | 49 | what did that meeting cost? one agent, the team, the chat team with @Guard - measured 2026-11-24 |
@@ -119,6 +120,7 @@ The about slide uses the bio from the DevPulse page and the old deck, and the Yu
 | 62 | last year I drew a crew - the 2025 crew next to this year's team (moved here 2026-11-08: nobody in the room saw the 2025 deck) |
 | 63 | when a team helps, and when it hurts (moved here 2026-11-18, replaced by *start with one agent, but...*) |
 | 64 | split like services - the whole diagram at once (moved here 2026-12-03) |
+| 65 | `@Guard` keeping the chat to meetings - the text version, with the typed questions (moved here 2026-12-03, replaced by the flow) |
 
 ## The comic (slide 3)
 

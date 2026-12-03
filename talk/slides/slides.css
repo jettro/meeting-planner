@@ -860,6 +860,31 @@ pre.code.tight { font-size: 24px; }
 .guard-q li.guard-ex .chip { margin: 0 12px 0 0; }
 .guard-next .takeaway { font-size: 40px; }
 
+/* Slide 44, the visual version: one message through two checks, the "no" paths in red. */
+.slide.guard-visual { padding-top: 88px; }
+.guard-visual h2 { margin-bottom: 12px; }
+.gv-who { font-size: 30px; color: var(--muted); margin: 0 0 56px; }
+.gv-who b { font-family: var(--mono); color: var(--accent); }
+.gv-flow { display: flex; align-items: flex-start; justify-content: center; gap: 12px; }
+.gv-col { display: flex; flex-direction: column; align-items: center; }
+.gv-node, .gv-check { height: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.gv-node { padding: 0 28px; border-radius: 20px; font-size: 34px; font-weight: 600; }
+.gv-node.person { width: 160px; background: var(--panel); }
+.gv-node.model { width: 260px; background: #fff; border: 4px solid var(--accent); }
+.gv-check { width: 270px; background: var(--text); color: var(--bg); font-size: 30px; font-weight: 600; line-height: 1.2;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); padding: 0 50px; }
+.gv-check span { font: 600 24px var(--mono); color: #c7b6f5; margin-bottom: 4px; }
+.gv-arrow { width: 60px; height: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 56px; color: var(--muted); }
+.gv-arrow small { font-size: 22px; font-weight: 600; color: #1f7a4d; margin-top: -8px; }
+.gv-no { display: flex; flex-direction: column; align-items: center; }
+.gv-no i { font-style: normal; font-size: 26px; font-weight: 600; color: #b4371f; margin: 8px 0; }
+.gv-stop { width: 360px; padding: 16px 20px; border: 4px solid #b4371f; border-radius: 16px; background: #fff; text-align: center; font-size: 28px; font-weight: 600; }
+.gv-stop span { display: block; font-size: 22px; font-weight: 400; color: var(--muted); margin-top: 4px; }
+.gv-ex { margin-top: 40px; padding: 20px 28px; background: #fff; border-radius: 16px; font-size: 28px; }
+.gv-ex .q { font-style: italic; margin-right: 16px; }
+.gv-ex .chip { display: inline-block; padding: 2px 14px; border-radius: 20px; font: 600 22px var(--mono); vertical-align: 3px; background: #b4371f; color: #fff; margin-right: 12px; }
+.guard-visual .takeaway { margin-top: auto; font-size: 40px; }
+
 /* How agents talk (design_messages.md, slides 26-30). */
 .slide.talk-how, .slide.msg-flow, .slide.msg-buy { padding-top: 88px; }
 .talk-how h2, .msg-flow h2, .msg-buy h2 { margin-bottom: 40px; }
