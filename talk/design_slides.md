@@ -93,32 +93,32 @@ The about slide uses the bio from the DevPulse page and the old deck, and the Yu
 | 20-21 | one agent, every job (picture); split the work (picture) ([`image_prompts.md`](image_prompts.md)) |
 | 22 | start with one agent, but... - the left list, then the right list, each at once (moved before the patterns 2026-11-25) |
 | 23-24 | five patterns; put someone in charge (picture and the 17x / 4x dots) ([`design_team_patterns.md`](design_team_patterns.md)) |
-| 25 | split like services - the whole diagram at once (2026-11-25) |
-| 26 | the sample: how it is built - the whole diagram at once (2026-11-25) |
-| 27 | **five questions for every team** - who does what, how do they talk, what if a step fails, what do they remember, who may do what - one agent against a team; from here each slide carries its question's number in the corner ([`design_five_questions.md`](design_five_questions.md)) |
-| 28 | 1 - akgentic, the framework under the sample: six tiles, each with where it shows up in the sample |
-| 29-30 | 1 - a team is configuration; the cards to scroll through - the real catalog files ([`design_config_and_navigation.md`](design_config_and_navigation.md)) |
-| 31-35 | 2 - how agents talk: chat or messages; a message is a type; the model answers in a type, too; one meeting in messages; what messages buy you ([`design_messages.md`](design_messages.md)) |
-| 36 | 3 - what if a step fails halfway? the saga: a failure reports what is still booked, Cancel undoes it in reverse order; one agent against a team |
-| 37 | the repository |
-| 38-39 | live: the planner, the console |
-| 40 | talk to the planner: `@Intake` |
-| 41-42 | 4 - memory: one item and its fields; who sees what (the other two moved to the extras 2026-11-25) |
-| 43-45 | 5 - guardrails: a check before the call; the twelve soups (code and a live run); `@Guard` keeping the chat to meetings |
-| 46-47 | 5 - security: who is the agent, when it calls? (as the person, as itself, on behalf of - one short line each, 2026-11-25); in a team, rights travel with messages ([`design_security_slides.md`](design_security_slides.md)) |
-| 48-49 | live again: the planner (with the guard refusing a restaurant), the console |
-| 50 | what did that meeting cost? one agent, the team, the chat team with @Guard - measured 2026-11-24 |
-| 51 | the comic, closed: the last panel - the same office, the crew does it (`meeting-07-the-team-did-it.jpg`) |
-| 52 | start with one agent - and the five questions; the link, thank you |
-| 53 | **Extras** - a divider; what follows is kept for questions |
-| 54 | when is a team worth it? - the old close (moved here 2026-11-24) |
-| 55 | beyond the demo: four lessons (moved here 2026-11-25) |
-| 56-57 | memory: from a sentence to a prompt; a memory has a life (moved here 2026-11-25) |
-| 58 | it works, and it decided everything - the first version of slide 19 (moved here 2026-11-25) |
-| 59 | now everybody has opinions (the first team slide, moved here 2026-11-07) |
-| 60-62 | evals: is the team any good?; Pydantic Evals; and for the planner? (moved here 2026-11-07) |
-| 63 | last year I drew a crew - the 2025 crew next to this year's team (moved here 2026-11-08: nobody in the room saw the 2025 deck) |
-| 64 | when a team helps, and when it hurts (moved here 2026-11-18, replaced by *start with one agent, but...*) |
+| 25 | the sample: how it is built - the whole diagram at once (2026-11-25) |
+| 26 | **five questions for every team** - who does what, how do they talk, what if a step fails, what do they remember, who may do what - one agent against a team; from here each slide carries its question's number in the corner ([`design_five_questions.md`](design_five_questions.md)) |
+| 27 | 1 - akgentic, the framework under the sample: six tiles, each with where it shows up in the sample |
+| 28-29 | 1 - a team is configuration; the cards to scroll through - the real catalog files ([`design_config_and_navigation.md`](design_config_and_navigation.md)) |
+| 30-34 | 2 - how agents talk: chat or messages; a message is a type; the model answers in a type, too; one meeting in messages; what messages buy you ([`design_messages.md`](design_messages.md)) |
+| 35 | 3 - what if a step fails halfway? the saga: a failure reports what is still booked, Cancel undoes it in reverse order; one agent against a team |
+| 36 | the repository |
+| 37-38 | live: the planner, the console |
+| 39 | talk to the planner: `@Intake` |
+| 40-41 | 4 - memory: one item and its fields; who sees what (the other two moved to the extras 2026-11-25) |
+| 42-44 | 5 - guardrails: a check before the call; the twelve soups (code and a live run); `@Guard` keeping the chat to meetings |
+| 45-46 | 5 - security: who is the agent, when it calls? (as the person, as itself, on behalf of - one short line each, 2026-11-25); in a team, rights travel with messages ([`design_security_slides.md`](design_security_slides.md)) |
+| 47-48 | live again: the planner (with the guard refusing a restaurant), the console |
+| 49 | what did that meeting cost? one agent, the team, the chat team with @Guard - measured 2026-11-24 |
+| 50 | the comic, closed: the last panel - the same office, the crew does it (`meeting-07-the-team-did-it.jpg`) |
+| 51 | start with one agent - and the five questions; the link, thank you |
+| 52 | **Extras** - a divider; what follows is kept for questions |
+| 53 | when is a team worth it? - the old close (moved here 2026-11-24) |
+| 54 | beyond the demo: four lessons (moved here 2026-11-25) |
+| 55-56 | memory: from a sentence to a prompt; a memory has a life (moved here 2026-11-25) |
+| 57 | it works, and it decided everything - the first version of slide 19 (moved here 2026-11-25) |
+| 58 | now everybody has opinions (the first team slide, moved here 2026-11-07) |
+| 59-61 | evals: is the team any good?; Pydantic Evals; and for the planner? (moved here 2026-11-07) |
+| 62 | last year I drew a crew - the 2025 crew next to this year's team (moved here 2026-11-08: nobody in the room saw the 2025 deck) |
+| 63 | when a team helps, and when it hurts (moved here 2026-11-18, replaced by *start with one agent, but...*) |
+| 64 | split like services - the whole diagram at once (moved here 2026-12-03) |
 
 ## The comic (slide 3)
 

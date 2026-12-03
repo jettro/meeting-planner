@@ -368,7 +368,7 @@ print(result.output)
   <!-- 10. The sample: how it is built -->
   <!-- What the one agent decided, against what a real task needs (2026-11-25; the earlier version is in the extras) -->
   <section class="slide solo-decided">
-    <h2>It worked. And it decided everything.</h2>
+    <h2>It worked. And the Agent decided everything.</h2>
     <div class="sd-table">
       <div class="sd-head"><span></span><span>the agent</span><span>a real task</span></div>
       <div class="sd-row step"><b>the time</b><span>picked one: 11:00, 13:00, 14:00 in three runs</span><span>the organiser approves the time</span></div>
@@ -391,7 +391,6 @@ print(result.output)
   <section class="slide art-slide">
     <h2>One agent, every job</h2>
     <figure class="art-fig"><img src="img/art-1-solo.jpg" alt="One robot at a desk, overwhelmed by stacks of work and a wall of tools" onerror="this.outerHTML='<div class=art-missing>image to come: art-1-solo.jpg - see talk/image_prompts.md</div>'"></figure>
-    <p class="art-caption step">Sixteen tools, three services, every step - one prompt holds it all.</p>
     <aside class="notes">
       Now add the approvals and the checks to what we ask of it. One prompt with every tool of three
       services, every lookup's result piling up in one conversation, every booking and every
@@ -422,21 +421,21 @@ print(result.output)
           <li><b>simpler</b> to build, trace and debug</li>
           <li><b>one context</b> - no decision gets lost between agents</li>
           <li><b>cheaper</b> - a team costs 3 to 15 times the tokens</li>
-          <li><b>work in a chain</b> gets worse with a team: −39 to −70 %</li>
+          <li><b>work in a chain</b> gets worse with a team</li>
         </ul>
       </div>
       <div class="ot-col team">
         <p class="lead">Move to a team when</p>
         <ul class="step">
           <li>the context fills up with what <b>the other parts do not need</b></li>
-          <li>the work <b>splits up</b>, and can run side by side: +81 %</li>
+          <li>the work <b>splits up</b>, and can run side by side</li>
           <li>one prompt holds <b>too many tools</b> to choose well</li>
           <li>the parts carry <b>different risks</b> - agendas, rooms, money</li>
         </ul>
       </div>
     </div>
     <cite class="source">Anthropic, <i>When to use multi-agent systems</i>, January 2026 · Google Research, <i>Towards a science of scaling agent systems</i>, January 2026 · Cognition, 2025</cite>
-    <p class="takeaway step">Split when the work, the context or the risk pulls apart.</p>
+    <p class="takeaway step">Split when the parts need different context, tools or risks.</p>
     <aside class="notes">
       Everybody who builds these says it first: one agent, as far as it goes. It is simpler, keeps
       one context - Cognition's point: actions carry decisions, and two agents make conflicting
@@ -513,32 +512,6 @@ print(result.output)
     </aside>
   </section>
 
-
-  <section class="slide split-services">
-    <h2>Split agents like services</h2>
-    <div class="contexts">
-      <div class="context">
-        <div class="service-box">meeting service<span>people · agendas</span></div>
-        <div class="agent-box">@Scheduler</div>
-      </div>
-      <div class="context">
-        <div class="service-box">location service<span>places · rooms</span></div>
-        <div class="agent-box">@FacilityManager</div>
-      </div>
-      <div class="context">
-        <div class="service-box">nomnom service<span>lunch menu · orders</span></div>
-        <div class="agent-box">@Catering</div>
-      </div>
-    </div>
-    <p class="by step">by <em>bounded context</em> - not by job title</p>
-    <p class="takeaway step">“Decomposition follows context, not problem type.”<cite>Anthropic · January 2026</cite></p>
-    <aside class="notes">
-      We split software for the same reasons: clear responsibility, a narrow interface, change one
-      without the others. Anthropic
-      says it as: group work by the context it needs, not by the kind of work. In the sample, each
-      agent owns one service and its tools - one bounded context each.
-    </aside>
-  </section>
 
   <section class="slide architecture">
     <h2>How it is built</h2>
@@ -950,7 +923,7 @@ def receiveMsg_BookMeetingAssignment(self, message, sender):
 
   <!-- Memory, four slides (docs/memory.md, and the lifecycle from my own notes) -->
   <section class="slide memory-item" data-q="4 · what do they remember?">
-    <h2>What outlives the team: one memory</h2>
+    <h2>What outlives the team: memory</h2>
     <div class="item">
       <code class="f">---</code><span></span>
       <code class="f"><b>kind:</b> fact</code><span>a <b>fact</b> or a <b>preference</b></span>
@@ -993,7 +966,9 @@ def receiveMsg_BookMeetingAssignment(self, message, sender):
       memory - but no agent reads it freely. At fixed moments code picks what applies and puts it in
       that agent's instructions. The facility manager can book a room, so it sees facts about places
       and nothing about people. The coordinator and the two gates read no memory at all: what keeps
-      the team safe does not depend on it. Relevance is not likeness - a search finds what looks
+      the team safe does not depend on it. Catering never sees memory: Intake learns Sanne is
+      vegetarian when it looks her up, and writes it into the lunch wish - Catering just reads a
+      message. Relevance is not likeness - a search finds what looks
       like the request; code knows what applies.
     </aside>
   </section>
@@ -1498,6 +1473,33 @@ dataset.add_evaluator(ToolEvidenceContainsTerms(
       places and the menu at the same time - the best team scored 181. On planning where every step
       needs the one before - a time, then a room there, then lunch for it - every team they tried
       did worse: between 30 and 61. Our meeting has both kinds of work.
+    </aside>
+  </section>
+
+  <!-- In the extras since 2026-12-03: split like services -->
+  <section class="slide split-services">
+    <h2>Split agents like services</h2>
+    <div class="contexts">
+      <div class="context">
+        <div class="service-box">meeting service<span>people · agendas</span></div>
+        <div class="agent-box">@Scheduler</div>
+      </div>
+      <div class="context">
+        <div class="service-box">location service<span>places · rooms</span></div>
+        <div class="agent-box">@FacilityManager</div>
+      </div>
+      <div class="context">
+        <div class="service-box">nomnom service<span>lunch menu · orders</span></div>
+        <div class="agent-box">@Catering</div>
+      </div>
+    </div>
+    <p class="by step">by <em>bounded context</em> - not by job title</p>
+    <p class="takeaway step">“Decomposition follows context, not problem type.”<cite>Anthropic · January 2026</cite></p>
+    <aside class="notes">
+      We split software for the same reasons: clear responsibility, a narrow interface, change one
+      without the others. Anthropic
+      says it as: group work by the context it needs, not by the kind of work. In the sample, each
+      agent owns one service and its tools - one bounded context each.
     </aside>
   </section>
 
