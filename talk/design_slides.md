@@ -107,20 +107,20 @@ The about slide uses the bio from the DevPulse page and the old deck, and the Yu
 | 44 | 5 - `@Guard` keeping the chat to meetings, as a flow: person, @Guard, @Intake's model, @Guard, person; the two "no" paths in red, then the restaurant example (2026-12-03; the text version is in the extras) |
 | 45-46 | 5 - security: who is the agent, when it calls? (as the person, as itself, on behalf of - one short line each, 2026-11-25); in a team, rights travel with messages ([`design_security_slides.md`](design_security_slides.md)) |
 | 47-48 | live again: the planner (with the guard refusing a restaurant), the console |
-| 49 | what did that meeting cost? one agent, the team, the chat team with @Guard - measured 2026-11-24 |
-| 50 | the comic, closed: the last panel - the same office, the crew does it (`meeting-07-the-team-did-it.jpg`) |
-| 51 | start with one agent - and the five questions; the link, thank you |
-| 52 | **Extras** - a divider; what follows is kept for questions |
-| 53 | when is a team worth it? - the old close (moved here 2026-11-24) |
-| 54 | beyond the demo: four lessons (moved here 2026-11-25) |
-| 55-56 | memory: from a sentence to a prompt; a memory has a life (moved here 2026-11-25) |
-| 57 | it works, and it decided everything - the first version of slide 19 (moved here 2026-11-25) |
-| 58 | now everybody has opinions (the first team slide, moved here 2026-11-07) |
-| 59-61 | evals: is the team any good?; Pydantic Evals; and for the planner? (moved here 2026-11-07) |
-| 62 | last year I drew a crew - the 2025 crew next to this year's team (moved here 2026-11-08: nobody in the room saw the 2025 deck) |
-| 63 | when a team helps, and when it hurts (moved here 2026-11-18, replaced by *start with one agent, but...*) |
-| 64 | split like services - the whole diagram at once (moved here 2026-12-03) |
-| 65 | `@Guard` keeping the chat to meetings - the text version, with the typed questions (moved here 2026-12-03, replaced by the flow) |
+| 49 | the comic, closed: the last panel - the same office, the crew does it (`meeting-07-the-team-did-it.jpg`) |
+| 50 | start with one agent - and the five questions; the link, thank you |
+| 51 | **Extras** - a divider; what follows is kept for questions |
+| 52 | when is a team worth it? - the old close (moved here 2026-11-24) |
+| 53 | beyond the demo: four lessons (moved here 2026-11-25) |
+| 54-55 | memory: from a sentence to a prompt; a memory has a life (moved here 2026-11-25) |
+| 56 | it works, and it decided everything - the first version of slide 19 (moved here 2026-11-25) |
+| 57 | now everybody has opinions (the first team slide, moved here 2026-11-07) |
+| 58-60 | evals: is the team any good?; Pydantic Evals; and for the planner? (moved here 2026-11-07) |
+| 61 | last year I drew a crew - the 2025 crew next to this year's team (moved here 2026-11-08: nobody in the room saw the 2025 deck) |
+| 62 | when a team helps, and when it hurts (moved here 2026-11-18, replaced by *start with one agent, but...*) |
+| 63 | split like services - the whole diagram at once (moved here 2026-12-03) |
+| 64 | `@Guard` keeping the chat to meetings - the text version, with the typed questions (moved here 2026-12-03, replaced by the flow) |
+| 65 | what did that meeting cost? one agent, the team, the chat team with @Guard - measured 2026-11-24 (moved here 2026-12-03) |
 
 ## The comic (slide 3)
 

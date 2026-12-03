@@ -1184,36 +1184,6 @@ async def before_tool_execute(self, ctx, *, call, tool_def, args):
     </aside>
   </section>
 
-  <!-- Part 7: beyond the demo (docs/lessons.md) -->
-  <!-- What it costs (2026-11-24): measured, three runs each - design_five_questions.md -->
-  <section class="slide cost">
-    <h2>What did that meeting cost?</h2>
-    <div class="cost-rows">
-      <div class="cost-row step"><b>one agent</b><span class="bar" style="--w:15%"></span><span class="num">5 model calls · 11k tokens</span><i>1×</i></div>
-      <div class="cost-row step"><b>the team, from the form</b><span class="bar" style="--w:44%"></span><span class="num">13-15 calls · 31-35k tokens</span><i>3×</i></div>
-      <div class="cost-row step"><b>the chat team, with @Guard</b><span class="bar" style="--w:90%"></span><span class="num">25-30 calls · 64-80k tokens</span><i>6×</i></div>
-    </div>
-    <div class="cost-notes step">
-      <p><b>per meeting, on gpt-6-luna:</b> about 0.2 to 0.3 of a cent - all three</p>
-      <p><b>@Guard:</b> 3 of the chat team’s calls, 2k tokens</p>
-      <p><b>the papers say:</b> 3 to 15 times the tokens of one agent</p>
-    </div>
-    <p class="takeaway step">Three to six times the tokens - for approvals, checks and a record. Measure it, per agent.</p>
-    <aside class="notes">
-      Measured on 24 November: the sample's request, three runs each, input tokens counted from
-      akgentic's usage events - the same numbers the console shows per agent. One agent: five model
-      calls, eleven thousand tokens. The team: three times that - every specialist reads its own
-      instructions and its own tool results. The chat team doubles it again: @Intake holds the
-      conversation, and the guard checks it - but the guard is the small part, three calls. In
-      money it is nothing at this size - a fifth to a third of a cent per meeting on a small model,
-      partly because repeated prompts are cached. In time: one agent 16 to 33 seconds; the team
-      about half a minute of model time, plus however long you take to answer. The papers say 3 to
-      15 times; we are at 3 and 6. What you pay for: the questions to you, the checks and the
-      record. Whether that is worth it is the real question - and the console tells you per agent.
-    </aside>
-  </section>
-
-
   <!-- Part 8: when is a team worth it, and goodbye -->
   <!-- The comic, closed (2026-11-24): the last panel - prompt in image_prompts.md -->
   <section class="slide art-slide comic-end">
@@ -1228,7 +1198,7 @@ async def before_tool_execute(self, ctx, *, call, tool_def, args):
   <section class="slide wrap-five">
     <div class="wf-main">
       <h2>Start with one agent.</h2>
-      <p class="wf-when">Build a team when the work, the context or the risk pulls apart - and then answer:</p>
+      <p class="wf-when">Build a team when the parts need different context, tools or risks - and then answer:</p>
       <ol class="wf-q">
         <li><i>1</i>Who does what?</li>
         <li><i>2</i>How do they talk?</li>
@@ -1248,7 +1218,7 @@ async def before_tool_execute(self, ctx, *, call, tool_def, args):
     </div>
     <aside class="notes">
       Where we started: start with one agent - everybody who builds these says so. Build a team
-      when the work, the context or the risk pulls apart. And when you do, these are the five
+      when the parts need different context, tools or risks. And when you do, these are the five
       questions it has to answer - the sample is one set of answers. The code, the designs and
       the lessons are in the repository - the first QR code; the other two are my LinkedIn and
       my blog. Thank you.
@@ -1543,6 +1513,34 @@ dataset.add_evaluator(ToolEvidenceContainsTerms(
       planner on the first message; one paragraph in the prompt fixed it - 39 out of 39. Two
       short extra model calls per turn, about a second each. Next: the lunch order against the
       diets we remember, and what may be remembered at all.
+    </aside>
+  </section>
+
+  <!-- In the extras since 2026-12-03: what it costs (measured 2026-11-24, three runs each - design_five_questions.md) -->
+  <section class="slide cost">
+    <h2>What did that meeting cost?</h2>
+    <div class="cost-rows">
+      <div class="cost-row step"><b>one agent</b><span class="bar" style="--w:15%"></span><span class="num">5 model calls · 11k tokens</span><i>1×</i></div>
+      <div class="cost-row step"><b>the team, from the form</b><span class="bar" style="--w:44%"></span><span class="num">13-15 calls · 31-35k tokens</span><i>3×</i></div>
+      <div class="cost-row step"><b>the chat team, with @Guard</b><span class="bar" style="--w:90%"></span><span class="num">25-30 calls · 64-80k tokens</span><i>6×</i></div>
+    </div>
+    <div class="cost-notes step">
+      <p><b>per meeting, on gpt-6-luna:</b> about 0.2 to 0.3 of a cent - all three</p>
+      <p><b>@Guard:</b> 3 of the chat team’s calls, 2k tokens</p>
+      <p><b>the papers say:</b> 3 to 15 times the tokens of one agent</p>
+    </div>
+    <p class="takeaway step">Three to six times the tokens - for approvals, checks and a record. Measure it, per agent.</p>
+    <aside class="notes">
+      Measured on 24 November: the sample's request, three runs each, input tokens counted from
+      akgentic's usage events - the same numbers the console shows per agent. One agent: five model
+      calls, eleven thousand tokens. The team: three times that - every specialist reads its own
+      instructions and its own tool results. The chat team doubles it again: @Intake holds the
+      conversation, and the guard checks it - but the guard is the small part, three calls. In
+      money it is nothing at this size - a fifth to a third of a cent per meeting on a small model,
+      partly because repeated prompts are cached. In time: one agent 16 to 33 seconds; the team
+      about half a minute of model time, plus however long you take to answer. The papers say 3 to
+      15 times; we are at 3 and 6. What you pay for: the questions to you, the checks and the
+      record. Whether that is worth it is the real question - and the console tells you per agent.
     </aside>
   </section>
 

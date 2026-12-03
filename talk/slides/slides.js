@@ -6,6 +6,15 @@
   const total = slides.length;
   let index = 0;
 
+  // The counter: the talk counts to its own end; after the divider the extras count from 1.
+  const extrasAt = slides.findIndex((s) => s.classList.contains("extras-divider"));
+  const talkCount = extrasAt > 0 ? extrasAt : total;
+  function slideLabel(i) {
+    if (i < talkCount) return `${i + 1} / ${talkCount}`;
+    if (i === talkCount) return "extras";
+    return `extra ${i - talkCount} / ${total - talkCount - 1}`;
+  }
+
   function fit() {
     const scale = Math.min(window.innerWidth / W, window.innerHeight / H);
     deck.style.transform = `translate(-50%, -50%) scale(${scale})`;
@@ -124,7 +133,7 @@
     // Going back lands on a slide fully built; going forward starts it empty.
     steps(slides[index]).forEach((el) => el.classList.toggle("shown", revealAll));
     const counter = slides[index].querySelector(".slide-number");
-    if (counter) counter.textContent = `${index + 1} / ${total}`;
+    if (counter) counter.textContent = slideLabel(index);
     history.replaceState(null, "", `#/${index + 1}`);
     // A slide with its own animation listens for this, and is told whether it arrived built.
     if (index !== previous || !started) {
@@ -267,7 +276,7 @@
     copy.querySelectorAll(".repo-trace .line, .gate").forEach((el) => el.classList.add("in")); // built, not played
     copy.classList.add("current");
     const counter = copy.querySelector(".slide-number");
-    if (counter) counter.textContent = `${n + 1} / ${total}`;
+    if (counter) counter.textContent = slideLabel(n);
     if (slide.classList.contains("demo")) {
       const src = slide.dataset.src;
       const shot = slide.dataset.still
