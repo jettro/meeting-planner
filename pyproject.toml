@@ -1,6 +1,6 @@
 [project]
 name = "meeting-planner"
-version = "0.1.0"
+version = "1.0.0"
 description = "Meeting Planner monorepo (meeting, location, and food-ordering services)"
 requires-python = ">=3.12"
 

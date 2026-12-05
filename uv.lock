@@ -1429,7 +1429,7 @@ wheels = [
 
 [[package]]
 name = "location-service"
-version = "0.1.0"
+version = "1.0.0"
 source = { editable = "services/location-service" }
 dependencies = [
     { name = "fastapi" },
@@ -1698,7 +1698,7 @@ wheels = [
 
 [[package]]
 name = "meeting-agents"
-version = "0.1.0"
+version = "1.0.0"
 source = { editable = "agents" }
 dependencies = [
     { name = "akgentic-agent" },
@@ -1735,7 +1735,7 @@ dev = [
 
 [[package]]
 name = "meeting-planner"
-version = "0.1.0"
+version = "1.0.0"
 source = { virtual = "." }
 
 [package.dev-dependencies]
@@ -1758,7 +1758,7 @@ dev = [
 
 [[package]]
 name = "meeting-server"
-version = "0.1.0"
+version = "1.0.0"
 source = { editable = "server" }
 dependencies = [
     { name = "akgentic-infra" },
@@ -1791,7 +1791,7 @@ dev = [
 
 [[package]]
 name = "meeting-service"
-version = "0.1.0"
+version = "1.0.0"
 source = { editable = "services/meeting-service" }
 dependencies = [
     { name = "fastapi" },
@@ -1921,7 +1921,7 @@ wheels = [
 
 [[package]]
 name = "nomnom-service"
-version = "0.1.0"
+version = "1.0.0"
 source = { editable = "services/nomnom-service" }
 dependencies = [
     { name = "fastapi" },

@@ -1,6 +1,6 @@
 [project]
 name = "meeting-service"
-version = "0.1.0"
+version = "1.0.0"
 description = "Meeting scheduling service: people, agendas, availability and meeting booking"
 requires-python = ">=3.12"
 dependencies = [

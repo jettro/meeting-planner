@@ -12,6 +12,8 @@ Write under *Unreleased* as you go; `make release-major|minor|patch` turns it in
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-05
+
 The first release: the demo as it stands on 2026-12-05.
 
 ### Added

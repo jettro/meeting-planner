@@ -1,6 +1,6 @@
 [project]
 name = "meeting-server"
-version = "0.1.0"
+version = "1.0.0"
 description = "Runs the meeting-planner agent team as a service, for browsers to talk to"
 requires-python = ">=3.12"
 dependencies = [
