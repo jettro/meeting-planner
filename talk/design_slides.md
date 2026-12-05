@@ -121,6 +121,10 @@ The about slide uses the bio from the DevPulse page and the old deck, and the Yu
 | 63 | split like services - the whole diagram at once (moved here 2026-12-03) |
 | 64 | `@Guard` keeping the chat to meetings - the text version, with the typed questions (moved here 2026-12-03, replaced by the flow) |
 | 65 | what did that meeting cost? one agent, the team, the chat team with @Guard - measured 2026-11-24 (moved here 2026-12-03) |
+| 66 | 3 - a model call that never answers: an answer takes seconds, a stall never answers; the lookup that failed after 240 s (added 2026-12-05, [`design_timeouts.md`](../docs/design/design_timeouts.md)) |
+| 67 | 3 - ask again: the request, not the assignment - the run with a stalled request and its retry; why a request is safe to repeat and an assignment is not (added 2026-12-05) |
+| 68 | 3 - a retry, in the configuration: the fallback and the 60 s timeout, what they bought, and the test that typed the error's old name (added 2026-12-05) |
+| 69 | 3 - one agent has one clock, a team has many: waits nest, nobody waits forever (every agent answers), a late answer is real, a clock per role; one agent against a team (added 2026-12-05) |
 
 ## The comic (slide 3)
 

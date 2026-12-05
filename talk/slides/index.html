@@ -1543,6 +1543,130 @@ dataset.add_evaluator(ToolEvidenceContainsTerms(
     </aside>
   </section>
 
+  <!-- Extras: a model call that never answers (docs/design/design_timeouts.md, 2026-12-05) -->
+  <section class="slide cost stall" data-q="3 · what if a step fails?">
+    <h2>A model call that never answers</h2>
+    <div class="cost-rows">
+      <div class="cost-row step"><b>an answer</b><span class="bar" style="--w:6%"></span><span class="num">median 2 s · the slowest of 334 calls: 14 s</span><i>2 s</i></div>
+      <div class="cost-row step"><b>a stall</b><span class="bar stalled" style="--w:100%"></span><span class="num">no answer at all - the lookup failed after the full 240 s</span><i>∞</i></div>
+    </div>
+    <div class="cost-notes step">
+      <p><b>what happened:</b> @Scheduler looked up four people; one request to the model hung</p>
+      <p><b>not the cause:</b> the name nobody knew - 4 s with it or without, typos too</p>
+      <p><b>akgentic:</b> never retries a timeout - on purpose; 240 s was our own number</p>
+    </div>
+    <p class="takeaway step">A call answers in seconds, or not at all. Waiting longer only makes the stall longer.</p>
+    <aside class="notes">
+      Two days after the talk, in the chat: I asked for a meeting with Sven, Kees, Sanne and
+      Lotte, and the spinner kept spinning - four minutes, then "the lookup got stuck on a
+      time-out". The logs: the scheduler fetched the eleven people in a second, sent them to the
+      model, and the model never answered. My first suspect was Kees, who does not exist. Timed
+      it: four seconds with him or without, and misspelt names are matched too. Then I measured
+      every model call in the event store: 334 calls, median two seconds, the slowest fourteen.
+      There are two kinds of call - one that answers in seconds, and one that does not answer at
+      all. In October we had raised the timeout to four minutes for "slow" calls. That helps
+      neither kind; it only makes the stall last longer.
+    </aside>
+  </section>
+
+  <section class="slide fail-half retry" data-q="3 · what if a step fails?">
+    <h2>Ask again - the request, not the assignment</h2>
+    <div class="fh-grid">
+      <ol class="fh-saga">
+        <li class="ok step"><b>the model</b><span>asks for meeting_list_people</span></li>
+        <li class="ok step"><b>meeting_list_people</b><span>runs once - our code calls the MCP server</span></li>
+        <li class="bad step"><b>the model</b><span>no answer in 60 s</span></li>
+        <li class="undo step"><b>the same model, again</b><span>the same request: the history and the tool result</span></li>
+        <li class="ok step"><b>the answer</b><span>Sven · Kees → nobody · Lote → Lotte</span></li>
+      </ol>
+      <div class="fh-compare">
+        <div class="step"><p class="fh-who">an assignment</p><p>requests and tool calls - run it again and it books again. Never retried: it reports what is still booked</p></div>
+        <div class="step"><p class="fh-who team">a request</p><p>the model only <i>asks</i> for a booking; our code makes it. A request that never answered asked for nothing</p></div>
+      </div>
+    </div>
+    <p class="takeaway step">The model asks, your code books. So a request can be asked again.</p>
+    <aside class="notes">
+      Why akgentic does not retry a timeout: a timed-out request may still be running, and doing a
+      booking twice books twice. That is right - for an assignment, the whole loop of model calls
+      and tool calls. Run that again and you get two meetings. But a single request to the model
+      has no side effects. The tools run on our side: the model says "please call book_meeting",
+      and our code does it after the answer arrives. A request that never answered asked for
+      nothing. So: retry the request, inside the run, with the history it already has. I proved
+      it with a proxy in front of the real API that holds one request: the tool ran once, the
+      second try answered in under three seconds, and the run finished. And the assignment rule
+      stays: a failed booking still reports what is still booked - that is the saga.
+    </aside>
+  </section>
+
+  <section class="slide retry-config" data-q="3 · what if a step fails?">
+    <h2>A retry, in the configuration</h2>
+    <div class="rc-grid">
+      <pre class="code tight" data-new="4-6,12">
+# model/default_model.yaml
+provider: openai
+model: gpt-6-luna
+fallback_models:        # one more try
+  - provider: openai    # the same model
+    model: gpt-6-luna
+
+# agent/scheduler.yaml (and four more)
+runtime_cfg:
+  http_client_config:
+    # was 240
+    timeout: 60.0
+      </pre>
+      <div class="cost-notes rc-notes">
+        <p class="step"><b>before</b>the lookup failed after 240 s</p>
+        <p class="step"><b>now</b>a stalled request is answered after 70 s: 60 s, then the retry</p>
+        <p class="step"><b>both fail</b>“the model did not answer in time (it timed out twice)” - and you can simply ask again</p>
+        <p class="step"><b>found on the way</b>a test that typed the error’s old name, and stayed green for weeks</p>
+      </div>
+    </div>
+    <p class="takeaway step">The retry is configuration. Knowing it is safe is the design.</p>
+    <aside class="notes">
+      In akgentic this is configuration. A fallback model is meant for an outage - try another
+      model or provider. A timeout counts as a failure too, so falling back to the same model is a
+      retry of that one request. Plus a shorter timeout: sixty seconds is four times the slowest
+      answer we ever saw. The worst case is now two minutes instead of four, and usually the
+      second try answers in seconds. When both fail, the person hears what happened and that
+      asking again is safe. And one embarrassing find: the terminal explained a timeout by
+      looking for the word "Timeout" - the library had renamed its error, and the test still fed
+      in the old name. A test that types the error in tests the typing.
+    </aside>
+  </section>
+
+  <section class="slide fail-half team-clocks" data-q="3 · what if a step fails?">
+    <h2>One agent has one clock - a team has many</h2>
+    <div class="fh-grid">
+      <div class="cost-notes rc-notes">
+        <p class="step"><b>waits nest</b>you wait 900 s: more than three specialists × two tries × 60 s. Shorter, and you hear “failed” while the booking still happens</p>
+        <p class="step"><b>nobody waits forever</b>@Coordinator has no clock - it waits for a message. So every agent answers: a stalled model becomes a failure message, never silence</p>
+        <p class="step"><b>a late answer is real</b>a meeting booked after you cancelled is recorded, then released when it arrives</p>
+        <p class="step"><b>a clock per role</b>@Guard: 30 s, then the check is skipped · a specialist: 60 s, then ask again · you: no clock</p>
+      </div>
+      <div class="fh-compare">
+        <div class="step"><p class="fh-who">one agent</p><p>one loop, one clock: a stall ends the whole run - and what it already booked is somewhere in its transcript</p></div>
+        <div class="step"><p class="fh-who team">a team</p><p>a stall fails one assignment: @Coordinator says what is still booked, and the conversation goes on</p></div>
+      </div>
+    </div>
+    <p class="takeaway step">In a team, every agent must answer - even when its model doesn’t.</p>
+    <aside class="notes">
+      With one agent, a timeout is simple: one loop, one clock. When the model stalls, the whole
+      run is over, and whatever it booked before that is somewhere in its conversation. In a team
+      you get a clock per waiting party, and they nest. The terminal waits fifteen minutes,
+      because three specialists run one after the other, each with two tries of a minute - a test
+      keeps that sum below the terminal's limit, read from the cards. Make the outer wait too short
+      and you report "failed" while the team is still booking. The coordinator has no clock at all:
+      it waits for a message. That only works if every agent always answers - so a specialist
+      turns any failure, a stalled model too, into a failure message. Silence is the one thing
+      nobody may send. Answers can also be late: a meeting that gets booked after you pressed
+      cancel is real, so the coordinator records it and releases it. And each role picks its own
+      clock: the guard waits thirty seconds and then skips the check - and says so - a specialist
+      waits a minute and asks again, and you, the human, have no clock: a team waits for you.
+      The upside: a stall fails one assignment, not the conversation.
+    </aside>
+  </section>
+
 </main>
 <script src="anatomy.js"></script>
 <script src="repo.js"></script>

@@ -1226,3 +1226,16 @@ pre.code.tighter { font-size: 21px; line-height: 1.4; }
 .print-notes { margin-top: 8mm; font-size: 11pt; line-height: 1.5; }
 .print-notes .pn-head { margin-bottom: 3mm; padding-bottom: 2mm; border-bottom: 0.3mm solid #c9c3bf; font-weight: 600; }
 .print-notes .pn-head b { color: var(--accent); margin-right: 3mm; }
+
+/* Extras: a model call that never answers (design_timeouts.md). */
+.cost-row .bar.stalled { background: repeating-linear-gradient(90deg, #b4371f 0 24px, transparent 24px 36px); }
+.stall .cost-row i { font-size: 44px; }
+.retry .fh-compare p i { font-style: italic; }
+.slide.retry-config { padding-top: 88px; }
+.rc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+.rc-notes { flex-direction: column; gap: 22px; margin-top: 0; }
+.rc-notes p { padding: 18px 26px; background: #fff; border-radius: 14px; }
+.retry-config .takeaway { margin: auto 0 0; font-size: 46px; }
+.team-clocks .rc-notes { gap: 16px; }
+.team-clocks .rc-notes p { font-size: 25px; }
+.team-clocks .fh-grid { grid-template-columns: 1.3fr 1fr; }
