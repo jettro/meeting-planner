@@ -5,7 +5,7 @@ SERVICES := meeting-service location-service nomnom-service
 .PHONY: help sync lint format typecheck test check \
         run-meeting run-location run-nomnom \
         run-meeting-mcp run-location-mcp run-nomnom-mcp \
-        plan-meeting plan-meeting-docker guard-eval run-server \
+        guard-eval run-server \
         gui-install gui-dev gui-build gui-lint \
         up down build logs ps clean reset console talk agent-demo agent-demo-stop
 
@@ -58,27 +58,21 @@ run-nomnom-mcp: ## Run nomnom-service's MCP server locally with uv (http://local
 # defaults in settings.py name the compose services. Shell variables win over
 # `uv run --env-file`, so these override .env without editing it. The API key
 # comes from .env and is never echoed here.
-AGENT_HOST_ENV := CATALOG_PATH=agents/catalog \
-                  PYDANTIC_AI_NO_BANNER=1 \
-                  MEETING_MCP_URL=http://localhost:8101/mcp \
-                  LOCATION_MCP_URL=http://localhost:8102/mcp \
-                  NOMNOM_MCP_URL=http://localhost:8103/mcp
-
-plan-meeting: ## Plan a meeting from the terminal; needs `make up`. Pass ARGS="--title ..."
-	@$(AGENT_HOST_ENV) uv run --env-file .env --package meeting-agents plan-meeting $(ARGS)
+HOST_ENV := CATALOG_PATH=agents/catalog \
+            PYDANTIC_AI_NO_BANNER=1 \
+            MEETING_MCP_URL=http://localhost:8101/mcp \
+            LOCATION_MCP_URL=http://localhost:8102/mcp \
+            NOMNOM_MCP_URL=http://localhost:8103/mcp
 
 guard-eval: ## Run the chat guard's evaluation set against the real model (needs .env)
 	@PYDANTIC_AI_NO_BANNER=1 uv run --env-file .env --package meeting-agents python -m meeting_agents.guard_eval
 
-plan-meeting-docker: ## Same, but inside the agents container. Pass ARGS="--title ..."
-	docker compose run --rm agents $(ARGS)
-
 # The server reaches the MCP servers and the three APIs on their published
-# ports when it runs on the host, exactly as a terminal run does. CORS lets in
+# ports when it runs on the host. CORS lets in
 # the Vite dev server, which is a different origin by construction.
 # MCP is switched on deliberately: the server's /admin/catalog routes let any
 # signed-in user write an MCP card, and an MCP card can run a command here.
-SERVER_HOST_ENV := $(AGENT_HOST_ENV) \
+SERVER_HOST_ENV := $(HOST_ENV) \
                    AKGENTIC_MCP_ENABLED=true \
                    EVENT_STORE_PATH=data/events \
                    WORKSPACES_ROOT=data/workspaces \
@@ -106,8 +100,8 @@ gui-lint: ## Lint the SPA
 
 ## --- Docker Compose ----------------------------------------------------------
 
-build: ## Build all Docker images (including the agents runner)
-	docker compose --profile agents build
+build: ## Build all Docker images
+	docker compose build
 
 up: ## Start all services in the background (detached)
 	docker compose up -d

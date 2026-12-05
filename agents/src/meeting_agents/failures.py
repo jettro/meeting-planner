@@ -2,12 +2,12 @@
 
 A specialist turns a run's exception into the `reason` of an `AssignmentFailed`,
 and that reason travels: to the coordinator, into a `PlanFailed`, to @Intake's
-model and to the terminal. So it must be readable, and a timeout must stay
+model and to the person. So it must be readable, and a timeout must stay
 recognisable as one.
 
 Both broke without anybody noticing. pydantic-ai renamed the error from
 `ModelTimeoutError` to `ModelAPIError: Request timed out.`, and the terminal's
-hint, which looked for "Timeout", went quiet. And with a fallback chain
+hint (the CLI, since removed), which looked for "Timeout", went quiet. And with a fallback chain
 (design_timeouts.md T1), a run whose every attempt times out raises a
 `FallbackExceptionGroup: All models from FallbackModel failed (2 sub-exceptions)`,
 which no longer says "timed out" at all. The reason is now composed here, once,
@@ -17,8 +17,7 @@ and the timeout gets a fixed phrase, `MODEL_TIMEOUT`, that the readers match.
 from __future__ import annotations
 
 #: The fixed phrase in every reason that comes from a model that did not answer
-#: in time. Matched by the terminal and by @Intake, so they don't each have to
-#: guess at exception names.
+#: in time. Matched by @Intake, so it doesn't have to guess at exception names.
 MODEL_TIMEOUT = "the model did not answer in time"
 
 _TIMES = {1: "once", 2: "twice"}

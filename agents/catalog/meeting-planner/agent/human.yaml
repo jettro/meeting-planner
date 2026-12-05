@@ -10,7 +10,7 @@ payload:
   # UserProxy subclass named here instead; no other file changes.
   #
   # `ChannelHuman` itself holds no client: it relays to whatever channel is
-  # registered, so even the CLI is swapped without touching this file.
+  # registered, so a client is swapped without touching this file.
   agent_class: meeting_agents.human.ChannelHuman
   can_be_hired: false
   skills:

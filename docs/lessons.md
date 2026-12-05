@@ -98,9 +98,9 @@ with no tool call repeated. A spike in front of the real API proved both halves.
 
 **A timeout budget is a chain.** Raising the model's timeout to four minutes without raising the
 client's - five minutes, for three model calls in a row - would have turned a slow provider into
-a client failure. A test keeps the client's limit above three slow calls, reading each card's
-timeout and fallback chain rather than a number typed into the test. (`design_akgents.md` §7.6,
-`design_timeouts.md` T4.)
+a client failure. A test kept the client's limit above three slow calls, reading each card's
+timeout and fallback chain rather than a number typed into the test, until that client, the
+terminal CLI, was removed. (`design_akgents.md` §7.6, `design_timeouts.md` T4.)
 
 **A test that types the error in tests the typing.** The terminal explained a timeout when the
 reason contained "Timeout", and its test fed in `"ModelTimeoutError: ..."`. pydantic-ai renamed

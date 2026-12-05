@@ -35,7 +35,7 @@ Two browser apps look at it:
 4. **Answer a question.** When the coordinator asks, the question arrives on the socket. The
    planner shows it as a card; your answer goes back as text, with the id of the question it
    answers. The server finds the question, and `@Human` - you, inside the team - turns the text
-   into the typed decision the coordinator accepts, using the same code as the terminal.
+   into the typed decision the coordinator accepts.
 5. **Read it back later.** Every event is in the server's store. The *Meetings* tab lists your
    teams; the *Trace* tab shows any of them again; a stopped team can be revived.
 
@@ -106,7 +106,7 @@ console can name the runs in its list and filter them by title, day and place.
 
 **The server owns execution.** If the browser held the team, closing the tab would end the
 meeting. With the server holding it, a question can wait for an hour, a second tab sees the same
-state, and the terminal and the browser drive the very same team. The coordinator never blocks on
+state, and two browsers drive the very same team. The coordinator never blocks on
 you - a question is a message out, an answer a message in - which is what makes this possible at
 all.
 

@@ -48,23 +48,6 @@ Then open the planner at <http://localhost:8300>, log in as anyone, and plan a m
 `make reset` wipes all data - meetings, traces and memory; the seed puts the people, places and
 menu back on the next `make up`.
 
-### From the terminal
-
-The same team runs from the command line, against the stack:
-
-```bash
-make plan-meeting ARGS='--title "Design review" \
-  --with sanne@rag4p.org daan@rag4p.org --day 2034-06-20 --at yuma'
-```
-
-It proposes times and asks you to pick one, then asks about lunch - answer in your own words, or
-`no`. Describe the place instead of naming it with `--place "somewhere quiet"`, and settle lunch
-up front with `--lunch "a hot soup"` or `--no-lunch`.
-
-`make plan-meeting-docker ARGS='...'` does the same inside the agents container. It is not a
-server - one run plans one meeting - so it sits behind a compose profile and `make up` leaves it
-alone.
-
 ### Parts on the host
 
 ```bash
@@ -96,7 +79,7 @@ meeting-planner/
 │   └── nomnom-service/
 ├── agents/                    # The agent team
 │   ├── catalog/               #   the two teams, their agents, prompts and tools, as YAML
-│   └── src/meeting_agents/    #   coordinator, specialists, @Intake, messages, memory, CLI
+│   └── src/meeting_agents/    #   coordinator, specialists, @Intake, messages, memory
 ├── server/                    # The team server: akgentic-infra plus login, health, memory page
 ├── gui/                       # The planner: React, Vite, MUI, served by nginx
 ├── console/                   # How the akgentic console is built and configured
@@ -115,8 +98,6 @@ Run `make help` for the full list.
 | `make lint` / `format` / `typecheck` / `test` | ruff, ruff format, mypy, pytest - across everything |
 | `make check` | lint + typecheck + test, what CI should run |
 | `make run-<name>` | run one service locally with `uvicorn --reload` |
-| `make plan-meeting` | plan a meeting from the terminal (needs `make up`) |
-| `make plan-meeting-docker` | the same, in the agents container |
 | `make run-server` | run the team server on the host (needs `make up`) |
 | `make gui-install` / `gui-dev` / `gui-build` / `gui-lint` | the planner: install, run from Vite, build, lint |
 | `make console` | open the akgentic console |
@@ -142,7 +123,7 @@ Run `make help` for the full list.
 - An MCP server's tests point its `httpx` client at the service's FastAPI app in-process and call
   the tools through FastMCP's in-memory client, so no network server is needed. In Docker,
   `entrypoint.sh` starts both the REST and the MCP process in one container.
-- `make plan-meeting` passes `.env` to `uv` and points the team at the MCP servers on
+- `make run-server` passes `.env` to `uv` and points the team at the MCP servers on
   `localhost:810x`. Shell variables win over `uv run --env-file`, so the committed defaults, which
   name the compose services, are overridden without editing `.env`.
 - The planner's API base is baked in at build time (`VITE_API_BASE`), because Vite inlines it and

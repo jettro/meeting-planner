@@ -1,7 +1,7 @@
 """A catalog that resolves `${VAR}` before a team is built from it.
 
-The CLI calls `bootstrap.load_team_card`, which resolves placeholders after
-hydration. The server never gets that chance: `wire_community` builds its own
+`bootstrap.load_team_card` resolves placeholders after hydration. The server
+never gets that chance: `wire_community` builds its own
 plain `Catalog` and `TeamService` loads the card through it, so a team created
 over HTTP would be handed a tool configured to call a host literally named
 `${MEETING_MCP_URL}`.

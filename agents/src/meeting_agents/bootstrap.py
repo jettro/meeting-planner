@@ -55,11 +55,11 @@ def mcp_enabled() -> bool:
 
 
 def permit_mcp() -> None:
-    """Switch MCP on for a terminal run.
+    """Switch MCP on for a team loaded straight from the committed catalog.
 
     Since akgentic-tool 1.13.0, `MCPTool` refuses to connect unless
     `AKGENTIC_MCP_ENABLED` is true, because whoever can write an MCP card can
-    run a command on the worker (stdio transport). A terminal run reads only the
+    run a command on the worker (stdio transport). `load_team_card` reads only the
     committed YAML, so nobody but the repository writes its cards: unset, it is
     set. An explicit "no" is respected and fails here, at startup, rather than
     in each specialist's `on_start`. The server does not call this; see

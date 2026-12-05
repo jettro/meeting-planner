@@ -96,7 +96,7 @@ turned into an `AssignmentFailed` too, so the coordinator is never left waiting.
 
 The coordinator asks you twice, and waits by doing nothing: a question is a message out, and an
 answer is a separate message in. There is no thread blocked on you, so it does not matter
-whether the answer comes from the browser, the terminal, or a day later from a team that was
+whether the answer comes in a second later, from another tab, or a day later from a team that was
 stopped and revived.
 
 - **The time**, with the place and why it was chosen. Approving the time approves the place.
@@ -107,8 +107,7 @@ stopped and revived.
 Your answer is checked before it counts. The times travel with the question, so an answer is
 just a choice among them - *2*, or *no* for none - and an approval that names no time is refused
 rather than read as a no. An answer to a question that is no longer open - a second tab, a late
-click - is ignored. The terminal and the browser read answers with the same code, so the same
-words mean the same thing in both.
+click - is ignored.
 
 ### When a step fails
 

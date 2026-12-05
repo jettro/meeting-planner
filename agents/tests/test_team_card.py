@@ -167,8 +167,8 @@ def test_missing_env_var_fails_loudly(settings: Settings, monkeypatch):
         load_team_card(settings)
 
 
-def test_a_terminal_run_switches_mcp_on(settings: Settings, monkeypatch):
-    """akgentic-tool 1.13.0 keeps MCP off by default. A terminal run reads only
+def test_loading_the_committed_card_switches_mcp_on(settings: Settings, monkeypatch):
+    """akgentic-tool 1.13.0 keeps MCP off by default. `load_team_card` reads only
     the committed YAML, so it switches MCP on itself."""
     from akgentic.tool.mcp.mcp import MCP_ENABLED_ENV
 
