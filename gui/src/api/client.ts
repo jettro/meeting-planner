@@ -204,6 +204,16 @@ export interface ServiceHealth extends ServiceInfo {
   detail: string | null;
 }
 
+/** What the server runs (`GET /platform/version`, design_versioning.md R7). */
+export interface PlatformVersion {
+  version: string;
+  commit: string | null;
+  akgentic: Record<string, string>;
+}
+
+/** This bundle's own version, baked in at build time from `package.json`. */
+export const GUI_VERSION: string = import.meta.env.VITE_GUI_VERSION ?? "unknown";
+
 export interface PlatformHealth {
   status: "up" | "degraded";
   services: ServiceHealth[];
@@ -419,6 +429,9 @@ export const auth = {
 
 export const api = {
   platformHealth: () => call<PlatformHealth>("/platform/health"),
+
+  /** Which version of the demo the server runs; public, so the login page shows it too. */
+  platformVersion: () => call<PlatformVersion>("/platform/version"),
 
   /** The services the platform screen shows - instant, nothing is probed. */
   platformServices: () => call<ServiceInfo[]>("/platform/services"),

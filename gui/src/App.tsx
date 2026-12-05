@@ -14,6 +14,7 @@ import {
 } from "@mui/material";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { type ReactNode, useState } from "react";
+import VersionFooter from "./components/VersionFooter";
 import { Link, MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
 import ChatPage from "./pages/ChatPage";
 import LoginPage from "./pages/LoginPage";
@@ -82,6 +83,7 @@ function Gate() {
         <Container sx={{ py: 4 }}>
           <LoginPage />
         </Container>
+        <VersionFooter />
       </Box>
     );
   }
@@ -136,6 +138,7 @@ function Shell() {
           <Route path="/memory" element={<MemoryPage />} />
         </Routes>
       </Container>
+      <VersionFooter />
     </Box>
   );
 }

@@ -1,5 +1,9 @@
 .DEFAULT_GOAL := help
 
+# The commit the server image is built from (design_versioning.md R7); compose
+# passes it on as a build argument, and a host run reads git itself.
+export GIT_COMMIT ?= $(shell git rev-parse --short HEAD 2>/dev/null)
+
 SERVICES := meeting-service location-service nomnom-service
 
 .PHONY: help sync lint format typecheck test check \
@@ -7,7 +11,8 @@ SERVICES := meeting-service location-service nomnom-service
         run-meeting-mcp run-location-mcp run-nomnom-mcp \
         guard-eval run-server \
         gui-install gui-dev gui-build gui-lint \
-        up down build logs ps clean reset console talk agent-demo agent-demo-stop
+        up down build logs ps clean reset console talk agent-demo agent-demo-stop \
+        release-major release-minor release-patch
 
 help: ## Show this help
 	@echo "Usage: make <target>"
@@ -20,17 +25,17 @@ sync: ## Install/sync all workspace packages into the shared .venv
 	uv sync --all-packages
 
 lint: ## Run ruff checks across all services
-	uv run ruff check services agents server
+	uv run ruff check services agents server scripts
 
 format: ## Auto-format and auto-fix code with ruff
-	uv run ruff format services agents server
-	uv run ruff check --fix services agents server
+	uv run ruff format services agents server scripts
+	uv run ruff check --fix services agents server scripts
 
 typecheck: ## Run mypy across all services
-	uv run mypy services agents server
+	uv run mypy services agents server scripts
 
 test: ## Run the full pytest suite
-	uv run pytest services agents server
+	uv run pytest services agents server scripts
 
 check: lint typecheck test ## Run lint + typecheck + test (CI-equivalent)
 
@@ -97,6 +102,27 @@ gui-build: ## Type-check and build the SPA into gui/dist
 
 gui-lint: ## Lint the SPA
 	cd gui && npm run lint
+
+## --- Releases (design_versioning.md) ----------------------------------------
+
+# One version for the whole demo. Each target checks everything, bumps every
+# component, turns CHANGELOG.md's Unreleased into the release, commits and tags
+# vX.Y.Z - locally. It never pushes; it prints the command. A patch refuses a
+# Stored teams entry unless ALLOW_STORED_CHANGE=1.
+release-major: ## Release a major version: may break stored teams
+	@uv run python scripts/release.py major --preflight
+	@$(MAKE) --no-print-directory check gui-build
+	@uv run python scripts/release.py major
+
+release-minor: ## Release a minor version: a bigger feature, old teams restore
+	@uv run python scripts/release.py minor --preflight
+	@$(MAKE) --no-print-directory check gui-build
+	@uv run python scripts/release.py minor
+
+release-patch: ## Release a patch: a fix that changes nothing stored
+	@uv run python scripts/release.py patch --preflight
+	@$(MAKE) --no-print-directory check gui-build
+	@uv run python scripts/release.py patch
 
 ## --- Docker Compose ----------------------------------------------------------
 

@@ -101,6 +101,7 @@ Run `make help` for the full list.
 | `make run-server` | run the team server on the host (needs `make up`) |
 | `make gui-install` / `gui-dev` / `gui-build` / `gui-lint` | the planner: install, run from Vite, build, lint |
 | `make console` | open the akgentic console |
+| `make release-major` / `minor` / `patch` | release the demo: one version everywhere, `CHANGELOG.md`, a local tag ([versioning](docs/design/design_versioning.md)) |
 | `make build` | `docker compose build` |
 | `make up` / `down` / `logs` / `ps` | start, stop, follow and list the stack (volumes kept) |
 | `make clean` | stop the stack **and delete** the data volumes |

@@ -268,9 +268,11 @@ class AuthModule(BaseAppModule):
     def contribute_allowlist(self) -> AllowlistSpec:
         # Compose health checks and the platform screen's dots carry no session.
         # `/platform/services` and `/platform/health/{name}` are the screen's
-        # per-service routes; they say no more than `/platform/health` does.
+        # per-service routes; they say no more than `/platform/health` does. The
+        # version is shown in the footer, the login page's included.
         return AllowlistSpec(
-            exact=frozenset({"/platform/health", "/platform/services"}), prefixes=("/platform/health/",)
+            exact=frozenset({"/platform/health", "/platform/services", "/platform/version"}),
+            prefixes=("/platform/health/",),
         )
 
     def contribute_middleware(self, context: BuildContext) -> list[MiddlewareSpec]:

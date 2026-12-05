@@ -1,6 +1,8 @@
 # A version for the demo, and on every team it builds — design
 
-> **Status:** proposed, 2026-12-05. S1 run the same day: R8 amended, the server stamps a team, not
+> **Status:** built, 2026-12-05, on branch `versioning`; 1.0.0 is not released yet (§5 step 4).
+> Verified in the rebuilt Docker stack: the footer, `/platform/version`, and a `created` and a
+> `restored at boot` stamp in the real event store. S1 run the same day: R8 amended, the server stamps a team, not
 > an agent (§4.1). The same day the terminal CLI was dropped from the project (R10), so the
 > version is for the server and the GUI. Nothing built.
 >
@@ -242,3 +244,12 @@ come along. That is its own design, `design_evolving_teams.md`.
 - 2026-12-05: The terminal CLI is dropped from the project, in its own commit before the build
   (R10). The version is now for the server and the GUI; `plan-meeting --version` is gone from R7.
   S2 (the console) no longer blocks.
+- 2026-12-05: Built (§5 steps 1-3). `CHANGELOG.md`, `scripts/release.py` with its tests, and
+  `make release-major|minor|patch`. These check the branch, a clean tree and the changelog
+  *before* the two-minute `make check`, and end with `uv sync`, because the version is read from
+  the installed package's metadata. `meeting_agents/version.py` holds `built_with()`,
+  `TeamStarted`, `version_that_built` and `version_running`. `meeting_server/stamping.py` holds
+  `StampingPlacement` and `stamp_every_start`, with tests for created, restored and restored at
+  boot. `GET /platform/version` is public, and the GUI footer turns orange when the GUI and server
+  versions differ. The GUI moved from 0.0.0 to 0.1.0 to line up with the rest. The Trace already
+  shows `TeamStarted` as a row of its own; nothing needed changing there. 530 tests.

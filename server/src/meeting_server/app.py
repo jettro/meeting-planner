@@ -46,6 +46,7 @@ from meeting_server.memory import configure_memory
 from meeting_server.memory_page import MemoryPageModule
 from meeting_server.platform import PlatformModule
 from meeting_server.settings import ServerSettings
+from meeting_server.stamping import stamp_every_start
 from meeting_server.yaml_types import install_yaml_representers
 
 logger = logging.getLogger(__name__)
@@ -100,6 +101,8 @@ def create_meeting_app(settings: ServerSettings | None = None, *, people: People
 
     infra_settings = community_settings(settings)
     services = wire_community(infra_settings)
+    # Every start of a team, boot included, leaves a TeamStarted (design_versioning.md R8).
+    stamp_every_start(services)
     services.catalog = EnvResolvingCatalog(repository=YamlEntryRepository(root=infra_settings.catalog_path))
 
     modules = [

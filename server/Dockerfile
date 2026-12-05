@@ -35,6 +35,12 @@ RUN uv sync --frozen --no-dev --package meeting-server
 # ${VAR} placeholders, resolved when a team is built (design_akgents.md §3).
 COPY agents/catalog ./catalog
 
+# The commit this image was built from, for /platform/version and every team's
+# TeamStarted (design_versioning.md R7). The build context has no .git, so the
+# Makefile passes it in; empty means unknown.
+ARG GIT_COMMIT=
+ENV GIT_COMMIT=${GIT_COMMIT}
+
 ENV CATALOG_PATH=/app/catalog
 ENV EVENT_STORE_PATH=/data/events
 ENV WORKSPACES_ROOT=/data/workspaces

@@ -14,6 +14,9 @@ in two shapes:
   arrives: a service that hangs delays its own dot, not the page.
 - `GET /platform/health` asks all three concurrently and answers once, for
   anything that wants the whole picture in one call.
+
+And `GET /platform/version` says which version of the demo is running, with its
+commit and the akgentic modules underneath (design_versioning.md R7).
 """
 
 from __future__ import annotations
@@ -24,6 +27,7 @@ import logging
 import httpx
 from akgentic.infra.server.assembly import BaseAppModule, RouteSpec
 from fastapi import APIRouter, HTTPException
+from meeting_agents.version import built_with
 from pydantic import BaseModel
 
 from meeting_server.settings import ServerSettings, ServiceEndpoint
@@ -46,6 +50,14 @@ class ServiceHealth(ServiceInfo):
 
     status: str
     detail: str | None = None
+
+
+class PlatformVersion(BaseModel):
+    """The running version. One version covers the whole demo (design_versioning.md R1)."""
+
+    version: str
+    commit: str | None
+    akgentic: dict[str, str]
 
 
 class PlatformHealth(BaseModel):
@@ -93,6 +105,12 @@ def build_router(settings: ServerSettings) -> APIRouter:
             raise HTTPException(status_code=404, detail=f"no service called {name!r}")
         async with httpx.AsyncClient() as client:
             return await _probe(client, service, settings.health_timeout_seconds)
+
+    @router.get("/platform/version", response_model=PlatformVersion)
+    async def platform_version() -> PlatformVersion:
+        """What is running, to compare with what a team's `TeamStarted` says."""
+        now = built_with()
+        return PlatformVersion(version=now.version, commit=now.commit, akgentic=now.akgentic)
 
     @router.get("/platform/health", response_model=PlatformHealth)
     async def platform_health() -> PlatformHealth:

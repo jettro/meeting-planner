@@ -49,3 +49,4 @@ come from.
 | [`design_memory.md`](design/design_memory.md) | what the team remembers (M) |
 | [`design_docs.md`](design/design_docs.md) | this documentation (W) |
 | [`design_guardrails.md`](design/design_guardrails.md) | guardrails: checks before an agent acts (GR) - the rules built; a `@Guard` agent, and a check on what `@Intake` is asked |
+| [`design_versioning.md`](design/design_versioning.md) | one version for the demo, releases, and a `TeamStarted` stamp on every team (R) |

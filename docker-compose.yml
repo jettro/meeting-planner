@@ -63,6 +63,8 @@ services:
     build:
       context: .
       dockerfile: server/Dockerfile
+      args:
+        GIT_COMMIT: ${GIT_COMMIT:-}
     ports:
       - "8200:8200"
     # Same reason as the agents runner: seeding happens at startup, so an open
