@@ -23,10 +23,12 @@ from akgentic.agent.output_models import Request, StructuredOutput
 from akgentic.core import ActorAddress, ActorSystem, AgentCard, Akgent, BaseConfig, BaseState
 from akgentic.team import TeamCard, TeamCardMember, TeamFactory
 from meeting_agents.coordinator import Coordinator, CoordinatorConfig
+from meeting_agents.failures import failure_reason
 from meeting_agents.human import ChannelHuman, QueueChannel, get_channel, set_channel
 from meeting_agents.intake import OFFER_NOW, IntakeAgent, IntakeConfig, IntakeTools, TalkOnlyToHuman
 from meeting_agents.messages import (
     MESSAGE_TYPES,
+    AssignmentFailed,
     BookFacilitiesAssignment,
     BookMeetingAssignment,
     CancelAssignment,
@@ -50,6 +52,7 @@ from meeting_agents.messages import (
     SlotsFound,
 )
 from pydantic_ai import ModelRetry
+from pydantic_ai.exceptions import FallbackExceptionGroup, ModelAPIError
 
 DAY = date(2034, 7, 11)
 SLOT = ProposedSlot(start=time(9, 0), end=time(10, 0))
@@ -79,6 +82,12 @@ class StubScheduler(Akgent[BaseConfig, BaseState]):
     def receiveMsg_FindPeopleAssignment(  # noqa: N802
         self, message: FindPeopleAssignment, sender: ActorAddress
     ) -> None:
+        if "Stall" in message.names:
+            # What a real @Scheduler sends when both attempts of its chain time out.
+            timeouts = [ModelAPIError(model_name="gpt-6-luna", message="Request timed out.")] * 2
+            reason = failure_reason(FallbackExceptionGroup("All models from FallbackModel failed", timeouts))
+            self.send(sender, AssignmentFailed(plan_id=message.plan_id, reason=reason))
+            return
         matches = [NameMatch(asked=name, candidates=ADDRESS_BOOK.get(name, [])) for name in message.names]
         self.send(sender, PeopleFound(matches=matches))
 
@@ -257,6 +266,17 @@ def test_an_unknown_name_is_said_plainly(team):
     intake(team).look_up(["Bram"])
 
     assert "Ask the person who they mean" in wait_for_update("Nobody called")
+
+
+def test_a_lookup_that_timed_out_says_to_simply_ask_again(team):
+    """design_timeouts.md T6: a lookup books nothing, so the remedy is to ask
+    again - and the model has to be told that, or it makes it sound broken."""
+    intake(team).look_up(["Stall"])
+
+    update = wait_for_update("a lookup failed")
+    assert "the model did not answer in time (it timed out twice)" in update
+    assert "they can simply ask again" in update
+    assert "FallbackExceptionGroup" not in update
 
 
 def test_an_email_no_lookup_settled_is_refused(team):

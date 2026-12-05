@@ -7,3 +7,9 @@ description: "Default model for the specialist agents (small/fast tier)."
 payload:
   provider: openai
   model: gpt-6-luna
+  # One more try when a request fails, a timeout included (design_timeouts.md T1).
+  # The same model: a stall is a one-off at the provider, not a model problem.
+  # It retries the one request, inside the run, so no tool call is repeated.
+  fallback_models:
+    - provider: openai
+      model: gpt-6-luna

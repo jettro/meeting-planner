@@ -29,6 +29,7 @@ from akgentic.core import ActorAddress, Akgent
 from pydantic import BaseModel
 from pydantic_ai import AgentCapability
 
+from meeting_agents.failures import failure_reason
 from meeting_agents.guardrails import ApprovalRules, booking_rules_in
 from meeting_agents.memory import MemoryItem, MemoryTool
 from meeting_agents.messages import (
@@ -97,9 +98,12 @@ class SpecialistAgent(BaseAgent):
             # mattered under two hundred lines of frames. The reason travels to
             # the coordinator and is reported there; `--verbose` still has the
             # full stack for when the cause is not obvious.
-            logger.error("[%s] assignment failed: %s", self.config.name, exc)
+            # One readable line, whatever shape the failure had: a fallback
+            # chain wraps its timeouts in a group (design_timeouts.md T6).
+            reason = failure_reason(exc)
+            logger.error("[%s] assignment failed: %s", self.config.name, reason)
             logger.debug("[%s] assignment failed", self.config.name, exc_info=True)
-            self.fail(plan_id, f"{type(exc).__name__}: {exc}", sender)
+            self.fail(plan_id, reason, sender)
             return None
 
     def fail(self, plan_id: str, reason: str, recipient: ActorAddress | None) -> None:
@@ -118,9 +122,10 @@ class SpecialistAgent(BaseAgent):
         try:
             released = self.act(message, ReleasedBooking)
         except Exception as exc:  # noqa: BLE001 - a cancel run fails like any other
-            logger.error("[%s] could not cancel %s: %s", self.config.name, message.reference, exc)
+            reason = failure_reason(exc)
+            logger.error("[%s] could not cancel %s: %s", self.config.name, message.reference, reason)
             logger.debug("[%s] could not cancel", self.config.name, exc_info=True)
-            released = ReleasedBooking(succeeded=False, reason=f"{type(exc).__name__}: {exc}")
+            released = ReleasedBooking(succeeded=False, reason=reason)
 
         self.send(
             sender,

@@ -692,6 +692,9 @@ point a host run at `localhost:810x` without touching the committed `.env`.
 
 ### 7.6 A timeout is a design decision, not an accident
 
+> *Revisited 2026-12-05 by `design_timeouts.md`: the "no retry" below holds for an assignment,
+> not for a single model request. A request now gets 60 s and one retry with the same model.*
+
 The first run by someone other than me failed, and it failed in the least
 useful way imaginable: two hundred lines of traceback ending in
 `ModelTimeoutError`. Three things were wrong, and only one of them was the

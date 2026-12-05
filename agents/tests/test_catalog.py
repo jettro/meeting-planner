@@ -148,9 +148,15 @@ def test_every_prompt_renders(catalog: Catalog, entry_id: str):
 
 
 @pytest.mark.parametrize("entry_id", sorted(EXPECTED_SERVER))
-def test_specialists_allow_a_slow_model_call(catalog: Catalog, entry_id: str):
-    """akgentic's default is 120s and its retry policy deliberately does not
-    retry a timeout, so one slow reasoning call ends the whole plan. It happened
-    in a real run; see design_akgents.md section 7.6."""
-    card = load_agent(catalog, entry_id)
-    assert card.config.runtime_cfg.http_client_config.timeout >= 240.0
+def test_specialists_retry_a_stalled_request_once(catalog: Catalog, entry_id: str):
+    """design_timeouts.md T1, T2, which revisit design_akgents.md 7.6.
+
+    This test used to demand at least 240s, so that one slow call could not end
+    a plan. But answers take seconds (slowest seen: 14s), and a request that
+    stalls never answers: the long wait only made the stall longer. Now a
+    request gets 60s, then default_model's fallback - the same model - asks
+    once more, inside the run, so no tool call is repeated."""
+    config = load_agent(catalog, entry_id).config
+    assert config.runtime_cfg.http_client_config.timeout == 60.0
+    primary = config.model_cfg
+    assert [(m.provider, m.model) for m in primary.fallback_models] == [(primary.provider, primary.model)]

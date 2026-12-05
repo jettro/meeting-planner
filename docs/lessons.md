@@ -84,13 +84,29 @@ experiment had measured our code correctly and read it as a property of the fram
 
 **A framework default is a decision someone made.** A model call times out after two minutes, and
 the framework deliberately does not retry a timeout: a timed-out request may still be running,
-and retrying one that books a room could book it twice. So the specialists got a longer timeout,
-not retries - because the framework was right about the risk. (`design_akgents.md` §7.6.)
+and retrying one that books a room could book it twice. So the specialists first got a longer
+timeout, four minutes, not retries. (`design_akgents.md` §7.6.)
+
+**A model request is not an assignment.** That reasoning was right for an *assignment*, a loop
+of model requests and tool calls: run it again and it books again. It was never true of a single
+*request*: our tools run on our side, so a model only *asks* for a booking, and a request that
+never answered has asked for nothing. Measured, answers take seconds (the slowest of 334 took
+14 s), and a request that stalls doesn't answer at all, so the four minutes only made the stall
+longer. Now a request gets 60 s, and a fallback to the same model asks once more, inside the run,
+with no tool call repeated. A spike in front of the real API proved both halves.
+(`design_timeouts.md`.)
 
 **A timeout budget is a chain.** Raising the model's timeout to four minutes without raising the
 client's - five minutes, for three model calls in a row - would have turned a slow provider into
-a client failure. A test now keeps the client's limit above three slow calls.
-(`design_akgents.md` §7.6.)
+a client failure. A test keeps the client's limit above three slow calls, reading each card's
+timeout and fallback chain rather than a number typed into the test. (`design_akgents.md` §7.6,
+`design_timeouts.md` T4.)
+
+**A test that types the error in tests the typing.** The terminal explained a timeout when the
+reason contained "Timeout", and its test fed in `"ModelTimeoutError: ..."`. pydantic-ai renamed
+the error to `ModelAPIError: Request timed out.`, and the explanation went quiet while the test
+stayed green. The reason is now composed in one place, with a fixed phrase that the readers match,
+and its tests raise the real exceptions. (`design_timeouts.md` T6.)
 
 **Silent loss is the worst failure.** The event store could not write a clock time, and later a
 status enum, so it dropped every message that carried one - while the team ran perfectly,

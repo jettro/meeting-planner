@@ -13,10 +13,12 @@ than against a mock of it.
 from __future__ import annotations
 
 from datetime import date, time
+from pathlib import Path
 
 import pytest
 from akgentic.core import ActorSystem, AgentCard, Akgent, BaseConfig, BaseState
 from akgentic.team import TeamCard, TeamCardMember, TeamFactory
+from meeting_agents.bootstrap import load_team_card
 from meeting_agents.cli import (
     REPLY_TIMEOUT_SECONDS,
     ask_for_approval,
@@ -29,6 +31,7 @@ from meeting_agents.cli import (
     report_failed,
 )
 from meeting_agents.coordinator import Coordinator, CoordinatorConfig
+from meeting_agents.failures import failure_reason
 from meeting_agents.human import ChannelHuman, QueueChannel, get_channel, set_channel
 from meeting_agents.messages import (
     MESSAGE_TYPES,
@@ -44,10 +47,14 @@ from meeting_agents.messages import (
     SlotApprovalRequest,
     SlotsFound,
 )
+from meeting_agents.settings import Settings
+from pydantic_ai.exceptions import ModelAPIError
 
 DAY = date(2031, 9, 15)
 MORNING = ProposedSlot(start=time(9, 0), end=time(10, 0))
 LATER = ProposedSlot(start=time(14, 0), end=time(15, 0))
+
+CATALOG_ROOT = Path(__file__).resolve().parents[1] / "catalog"
 
 
 def a_request() -> SlotApprovalRequest:
@@ -404,7 +411,8 @@ def test_missing_api_key_says_so_instead_of_failing_at_the_provider(monkeypatch,
 def test_a_timeout_is_explained_rather_than_just_named(capsys):
     """A provider timeout is the one failure a user can simply retry, and the
     exception name alone does not say that nothing was booked."""
-    report_failed(PlanFailed(plan=a_plan(), reason="ModelTimeoutError: Request timed out."))
+    reason = failure_reason(ModelAPIError(model_name="gpt-6-luna", message="Request timed out."))
+    report_failed(PlanFailed(plan=a_plan(), reason=reason))
 
     shown = capsys.readouterr().err
     assert "did not answer in time" in shown
@@ -413,10 +421,26 @@ def test_a_timeout_is_explained_rather_than_just_named(capsys):
 
 def test_the_reply_timeout_outlasts_three_slow_specialists():
     """Between approval and a booked meeting the scheduler, facility manager and
-    catering each run once, and each may spend its full HTTP timeout. A reply
-    budget below that sum reports a failure for a plan that is merely slow."""
-    slowest_agent_call = 240.0
-    assert REPLY_TIMEOUT_SECONDS > 3 * slowest_agent_call
+    catering each run once, and each may spend its full HTTP timeout - once per
+    model in the fallback chain (design_timeouts.md T4). A reply budget below
+    that sum reports a failure for a plan that is merely slow.
+
+    Read from the cards, not typed in: the 240 s this test used to hard-code
+    would have gone on passing whatever the cards said."""
+    card = load_team_card(Settings.from_env().model_copy(update={"catalog_path": CATALOG_ROOT}))
+    members = {m.card.config.name: m.card.config for m in _walk(card.entry_point)}
+    slowest = max(
+        members[name].runtime_cfg.http_client_config.timeout
+        * (1 + len(members[name].model_cfg.fallback_models))
+        for name in ("@Scheduler", "@FacilityManager", "@Catering")
+    )
+    assert REPLY_TIMEOUT_SECONDS > 3 * slowest
+
+
+def _walk(member):
+    yield member
+    for child in member.members:
+        yield from _walk(child)
 
 
 # -- the lunch gate (D9) ----------------------------------------------------

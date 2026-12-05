@@ -27,6 +27,7 @@ from meeting_agents.answers import (
     interpret_slot_answer,
 )
 from meeting_agents.bootstrap import load_team_card
+from meeting_agents.failures import is_model_timeout
 from meeting_agents.human import QueueChannel, set_channel
 from meeting_agents.messages import (
     LunchApprovalDecision,
@@ -146,7 +147,7 @@ def report_completed(message: PlanCompleted) -> None:
 
 def report_failed(message: PlanFailed) -> None:
     print(f"\nThe meeting was not booked: {message.reason}", file=sys.stderr)
-    if "Timeout" in message.reason:
+    if is_model_timeout(message.reason):
         print(
             "The model did not answer in time. Nothing was booked - run it again.",
             file=sys.stderr,

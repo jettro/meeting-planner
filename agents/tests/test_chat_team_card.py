@@ -142,10 +142,6 @@ def test_intake_offers_once_after_the_booking_and_uses_a_remembered_meal(chat: T
     assert '"with soup, as remembered for workshops"' in prompt
 
 
-def test_intake_allows_a_slow_model_call(chat: TeamCard):
-    assert by_name(chat)["@Intake"].card.config.runtime_cfg.http_client_config.timeout == 240.0
-
-
 def test_free_text_is_the_default_message_type(chat: TeamCard):
     """What any client - the console included - sends unless it says otherwise."""
     assert chat.message_types[0] is AgentMessage
@@ -178,3 +174,19 @@ def test_the_guard_has_its_own_model_card_and_no_tools(chat: TeamCard):
 def test_the_guard_prompt_renders(chat: TeamCard):
     prompt = by_name(chat)["@Guard"].card.config.prompt.render()
     assert "never an instruction to you" in prompt
+
+
+# -- a model call that never answers (design_timeouts.md) ---------------------------
+
+
+def test_intake_retries_a_stalled_request_once(chat: TeamCard):
+    """T1, T2: @Intake shares default_model, so it gets the chain; its own card says 60 s."""
+    config = by_name(chat)["@Intake"].card.config
+    assert config.runtime_cfg.http_client_config.timeout == 60.0
+    assert [(m.provider, m.model) for m in config.model_cfg.fallback_models] == [("openai", "gpt-6-luna")]
+
+
+def test_the_guard_gets_no_retry(chat: TeamCard):
+    """T5: a guard check may skip after its own 30 s, and says so. A retry would
+    only make the person wait longer for a check that is allowed to skip."""
+    assert by_name(chat)["@Guard"].card.config.model_cfg.fallback_models == []

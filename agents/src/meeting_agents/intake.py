@@ -56,6 +56,7 @@ from pydantic_ai import AgentCapability, ModelRetry, RunContext
 from pydantic_ai.capabilities import AbstractCapability
 from pydantic_ai.output import OutputContext
 
+from meeting_agents.failures import is_model_timeout
 from meeting_agents.guard import (
     MESSAGE_CHECK,
     CheckTheAnswer,
@@ -517,7 +518,16 @@ class IntakeAgent(BaseAgent, Akgent[IntakeConfig, IntakeState]):
         self, message: AssignmentFailed, sender: ActorAddress
     ) -> None:
         """Only a lookup answers this agent with a failure; the saga reports through PlanFailed."""
-        self._tell_the_model(f"a lookup failed: {message.reason}.", sender)
+        update = f"a lookup failed: {message.reason}."
+        if is_model_timeout(message.reason):
+            # A lookup books nothing, so the remedy is simply to ask again - and
+            # without saying so the model tends to make it sound broken
+            # ("vastgelopen", design_timeouts.md T6).
+            update += (
+                " Nothing was looked up or booked. Tell the person the service did not answer "
+                "in time and that they can simply ask again."
+            )
+        self._tell_the_model(update, sender)
 
 
 #: Ends the update for a booked meeting, and no other (M45, M46).
