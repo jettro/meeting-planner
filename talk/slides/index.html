@@ -1639,7 +1639,7 @@ runtime_cfg:
     <h2>One agent has one clock - a team has many</h2>
     <div class="fh-grid">
       <div class="cost-notes rc-notes">
-        <p class="step"><b>waits nest</b>you wait 900 s: more than three specialists × two tries × 60 s. Shorter, and you hear “failed” while the booking still happens</p>
+        <p class="step"><b>waits nest</b>60 s a request, twice, inside an assignment, inside the plan. The planner sets no limit: it shows each event as it comes, never “failed” while the team still books</p>
         <p class="step"><b>nobody waits forever</b>@Coordinator has no clock - it waits for a message. So every agent answers: a stalled model becomes a failure message, never silence</p>
         <p class="step"><b>a late answer is real</b>a meeting booked after you cancelled is recorded, then released when it arrives</p>
         <p class="step"><b>a clock per role</b>@Guard: 30 s, then the check is skipped · a specialist: 60 s, then ask again · you: no clock</p>
@@ -1653,10 +1653,11 @@ runtime_cfg:
     <aside class="notes">
       With one agent, a timeout is simple: one loop, one clock. When the model stalls, the whole
       run is over, and whatever it booked before that is somewhere in its conversation. In a team
-      you get a clock per waiting party, and they nest. The terminal waits fifteen minutes,
-      because three specialists run one after the other, each with two tries of a minute - a test
-      keeps that sum below the terminal's limit, read from the cards. Make the outer wait too short
-      and you report "failed" while the team is still booking. The coordinator has no clock at all:
+      you get a clock per waiting party, and they nest: a request waits a minute, twice; that sits
+      inside an assignment, and the assignment inside the plan. Any outer wait has to outlast
+      everything inside it - make it shorter and you report "failed" while the team is still
+      booking. The planner avoids that by setting no limit of its own: it streams every event as
+      it happens, so you watch the team work instead of a timer running out. The coordinator has no clock at all:
       it waits for a message. That only works if every agent always answers - so a specialist
       turns any failure, a stalled model too, into a failure message. Silence is the one thing
       nobody may send. Answers can also be late: a meeting that gets booked after you pressed
