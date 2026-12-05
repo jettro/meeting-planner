@@ -5,6 +5,7 @@ the assembled team - who spawns whom, and the structural guarantee that the two
 deterministic agents have no way to reach a service at all.
 """
 
+import os
 from pathlib import Path
 
 import pytest
@@ -163,4 +164,24 @@ def test_missing_env_var_fails_loudly(settings: Settings, monkeypatch):
     monkeypatch.delenv("MEETING_MCP_URL", raising=False)
     monkeypatch.setattr(Settings, "as_catalog_env", lambda self: {})
     with pytest.raises(OSError, match="MEETING_MCP_URL"):
+        load_team_card(settings)
+
+
+def test_a_terminal_run_switches_mcp_on(settings: Settings, monkeypatch):
+    """akgentic-tool 1.13.0 keeps MCP off by default. A terminal run reads only
+    the committed YAML, so it switches MCP on itself."""
+    from akgentic.tool.mcp.mcp import MCP_ENABLED_ENV
+
+    monkeypatch.delenv(MCP_ENABLED_ENV, raising=False)
+    load_team_card(settings)
+    assert os.environ[MCP_ENABLED_ENV] == "true"
+
+
+def test_an_explicit_no_to_mcp_fails_at_startup(settings: Settings, monkeypatch):
+    """Respected, and said at startup rather than by each specialist's `on_start`."""
+    from akgentic.tool.mcp.mcp import MCP_ENABLED_ENV
+    from meeting_agents.bootstrap import MCPConfigurationError
+
+    monkeypatch.setenv(MCP_ENABLED_ENV, "false")
+    with pytest.raises(MCPConfigurationError, match=MCP_ENABLED_ENV):
         load_team_card(settings)

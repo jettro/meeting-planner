@@ -896,3 +896,16 @@ summary travels back `OrderedLunch` → `LunchOrdered` → `FacilitiesBooked` �
   new handler for the question — an undeclared message type is logged and dropped, which would have
   hung the plan silently. 193 tests; verified live across all four paths (asked, scripted,
   declined, no lunch).
+- 2026-12-05: **The akgentic modules à la carte.** `akgentic-framework` 2.19.1 is still the newest
+  meta-package and pins every module with `==`, while agent 1.8.2, catalog 2.3.0, infra 1.18.1,
+  team 1.13.0 and tool 1.13.0 shipped on 2026-11-26. So `agents/` now names the six modules it
+  uses and `server/` names `akgentic-infra`; core 1.5.15 and llm 2.5.2 were already the newest, and
+  llm still holds pydantic-ai at 2.58. The one break: **tool 1.13.0 keeps `MCPTool` off** unless
+  `AKGENTIC_MCP_ENABLED` is true, because whoever writes an MCP card can run a command on the
+  worker (stdio). A terminal run reads only the committed YAML, so `permit_mcp()` switches it on;
+  the server does not, because `/admin/catalog` lets any signed-in user write a card in a new
+  namespace. It refuses to start without it (`require_mcp()`), and the Makefile and compose set
+  it, with the reason next to it. Without the check a team would have been built half-wired, each
+  specialist failing in `on_start`. Also new in tool 1.13.0: an MCP card resolves
+  `${AKGENTIC_MCP_SECRET_*}` itself; ours are resolved by `bootstrap` before it looks, so nothing
+  changes. The console moved to akgentic-frontend `5c92b1f` (1.18.0). 537 tests.

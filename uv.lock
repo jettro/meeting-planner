@@ -31,7 +31,7 @@ wheels = [
 
 [[package]]
 name = "akgentic-agent"
-version = "1.8.1"
+version = "1.8.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "akgentic-core" },
@@ -40,14 +40,14 @@ dependencies = [
     { name = "pydantic" },
     { name = "pydantic-ai-slim" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/a9/06/59074b514ef5ebab0360044f54aa3a114fdf93c066588256397b51f1bbf1/akgentic_agent-1.8.1.tar.gz", hash = "sha256:c344f537fecf1637dec3872a9c4ba04546484487854edce718fd939aff1a9c41", size = 285289, upload-time = "2026-10-22T13:19:09.105Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/59/9b/96d6b49f82a721a95d13f201ce0d382c89cea84b2b2da46a215807a839d0/akgentic_agent-1.8.2.tar.gz", hash = "sha256:ee71839bf63ae574b7884fd86ec29e49b33d47f188f48651b02b08a82d538e51", size = 288573, upload-time = "2026-11-26T14:49:12.417Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/e6/03/e81d91d5d5fa7a2c719845ceac87511e9d02a0a6e3dc1504d4469d3cf685/akgentic_agent-1.8.1-py3-none-any.whl", hash = "sha256:700f6bc4495bf4b3e4492c29d705fa09400ab7165726869cbfdc439dabcbe344", size = 86582, upload-time = "2026-10-22T13:19:07.513Z" },
+    { url = "https://files.pythonhosted.org/packages/59/97/3eb79ed9b76e5cb2431206a2a5ed0905fa9b181883904e25d9e4b9b06671/akgentic_agent-1.8.2-py3-none-any.whl", hash = "sha256:7439a26dca99e9cb41791b468d2fd8d16a0e8cf69d7c5f928abf77b00eeadaec", size = 87159, upload-time = "2026-11-26T14:49:11.032Z" },
 ]
 
 [[package]]
 name = "akgentic-catalog"
-version = "2.2.7"
+version = "2.3.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "akgentic-core" },
@@ -56,9 +56,9 @@ dependencies = [
     { name = "pydantic" },
     { name = "pyyaml" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/59/be/e654592fefa5928643d6c77348aebd0aa3e43420a75ec7bf60ebc4866e6d/akgentic_catalog-2.2.7.tar.gz", hash = "sha256:bc8d4c0958c6334571c761c2840097cb471a4f8c33d12450e6628a9996618903", size = 400724, upload-time = "2026-10-19T17:33:44.758Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/72/f2/bdb7cb0ffc51004b558ac9910c307a1baeb0337a25315b56f79329d10f26/akgentic_catalog-2.3.0.tar.gz", hash = "sha256:a8ac96ddd3fb57f8c0ad7430bf55fabf4d73b965f93f3f46754694360e335671", size = 399834, upload-time = "2026-11-26T14:49:16.955Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/fa/18/5410ced53888f5f2163688d2466268368a71fad54f773ac431c5d1be972e/akgentic_catalog-2.2.7-py3-none-any.whl", hash = "sha256:9d52aa658b0734e8e5a3372f55561b31fc2c53a8e7e2912c5b3e397e5bc65b8b", size = 164222, upload-time = "2026-10-19T17:33:43.131Z" },
+    { url = "https://files.pythonhosted.org/packages/5a/79/0502ab231a2cf1f8b86f6d8a826585903bc2709af715b8e1ea6b7bc4ec00/akgentic_catalog-2.3.0-py3-none-any.whl", hash = "sha256:b2566c4199937710aae57d7a0405297666b0cd9a33531967b3a292362b94a0d1", size = 163851, upload-time = "2026-11-26T14:49:15.458Z" },
 ]
 
 [[package]]
@@ -75,43 +75,8 @@ wheels = [
 ]
 
 [[package]]
-name = "akgentic-framework"
-version = "2.19.1"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "akgentic-core" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/95/e7/664a8033acf9b2bfdfed88987e613b72d810a891deebafeba84fdfef04d4/akgentic_framework-2.19.1.tar.gz", hash = "sha256:ca6fa460ef7aa8e1246cff1ad3de8dd0f48be778f8a89a098e784e2b6674c162", size = 32895, upload-time = "2026-11-03T15:10:26.316Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/69/da/7da170a0db1fdb863a0c7dca2e47295fb734eb1395f1f868a5e738c90cf2/akgentic_framework-2.19.1-py3-none-any.whl", hash = "sha256:ac9be6157e745786540d66804bb7e38b70de42c30d4abe06be1050ca8d2d09b2", size = 23680, upload-time = "2026-11-03T15:10:24.979Z" },
-]
-
-[package.optional-dependencies]
-agent = [
-    { name = "akgentic-agent" },
-    { name = "akgentic-core" },
-    { name = "akgentic-llm" },
-    { name = "akgentic-tool" },
-]
-catalog = [
-    { name = "akgentic-catalog" },
-    { name = "akgentic-core" },
-    { name = "akgentic-team" },
-    { name = "akgentic-tool" },
-]
-infra = [
-    { name = "akgentic-agent" },
-    { name = "akgentic-catalog" },
-    { name = "akgentic-core" },
-    { name = "akgentic-infra" },
-    { name = "akgentic-llm" },
-    { name = "akgentic-team" },
-    { name = "akgentic-tool" },
-]
-
-[[package]]
 name = "akgentic-infra"
-version = "1.17.0"
+version = "1.18.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "akgentic-agent" },
@@ -134,9 +99,9 @@ dependencies = [
     { name = "websockets" },
     { name = "wsproto" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/f2/71/f31b31aec66229483470c32f6297fa5339a3275814a0258122f8dc474c3f/akgentic_infra-1.17.0.tar.gz", hash = "sha256:c3655efd091e5ba140952cd61d7caab37928fa58fa0aeab6434691cf6e270c4f", size = 718512, upload-time = "2026-11-03T14:50:21.209Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/27/3a/c8ee61c242cec5fc44d2e995b9902b2b5a65416268e25e3d48b0f9a62c27/akgentic_infra-1.18.1.tar.gz", hash = "sha256:e449db65dede13f7505d7cf68899f23a0130bf26e5d4dd70b20237326269c514", size = 750157, upload-time = "2026-11-26T09:07:24.262Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/7a/3f/17f2a64771dc1467334706d9d2ac2d6768eb39e5005b1459c54ccd483886/akgentic_infra-1.17.0-py3-none-any.whl", hash = "sha256:7c3f77c37a50e0f19eef9470c116099051dea5d0b8bd0666ebb4eb402af220db", size = 338357, upload-time = "2026-11-03T14:50:19.44Z" },
+    { url = "https://files.pythonhosted.org/packages/dc/fe/2d95e69f850d192e71ffefd6de03cae809a353fa3b67f2cc6ad62fcb9110/akgentic_infra-1.18.1-py3-none-any.whl", hash = "sha256:2ffc1c89bf434f7bd15a1a14f2e70b67a0480a86ab4bbd11a21aeda409aca84f", size = 355407, upload-time = "2026-11-26T09:07:22.902Z" },
 ]
 
 [[package]]
@@ -159,21 +124,21 @@ wheels = [
 
 [[package]]
 name = "akgentic-team"
-version = "1.12.0"
+version = "1.13.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "akgentic-core" },
     { name = "pydantic" },
     { name = "pyyaml" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/41/61/9118981ff0de0a5e072423887e22188847e599db529b0ea109dc9509a908/akgentic_team-1.12.0.tar.gz", hash = "sha256:537b2b9aef1f0478257c87600e82dfe751151ab0376e527df0570dbae064b06b", size = 394573, upload-time = "2026-11-03T10:07:53.822Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/d6/a4/997deab905798a3d69762c3ab936c97403bbe8528e1696b26e96a7aa1d74/akgentic_team-1.13.0.tar.gz", hash = "sha256:872d36415768af5f2e4324c22f7853ed9faaf498bd2f8974eeef6fb23d379b13", size = 407616, upload-time = "2026-11-26T14:33:56.792Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/24/2e/1dd349734ff8b41307abffad71b55ade2ed873cb99cb3ba812276a8c4987/akgentic_team-1.12.0-py3-none-any.whl", hash = "sha256:0fffa1e74a590706253d45ba095489341f343a565a879aa718dde28f0525fb9e", size = 160260, upload-time = "2026-11-03T10:07:52.155Z" },
+    { url = "https://files.pythonhosted.org/packages/dd/4e/02b5bdfa56236686596eab87b0909317e4902be89e4ceae5ef1ced138585/akgentic_team-1.13.0-py3-none-any.whl", hash = "sha256:5e1eccf13937aebb289804d9a3cb6a7d077cafdd96f24c37602780844ac549ef", size = 167853, upload-time = "2026-11-26T14:33:54.823Z" },
 ]
 
 [[package]]
 name = "akgentic-tool"
-version = "1.12.0"
+version = "1.13.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "akgentic-core" },
@@ -188,9 +153,9 @@ dependencies = [
     { name = "pyyaml" },
     { name = "tavily-python" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/e8/a9/a721f03f6afa90bb6a8c73cc07f83bbd88b33a04e90b29e3a18e90cfff97/akgentic_tool-1.12.0.tar.gz", hash = "sha256:68f425d9a4a5600fab73a66278757411c4cc0ef9fb03a001ec2c3a9f71b1eff4", size = 1454756, upload-time = "2026-10-21T15:12:56.531Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/32/c8/2ff80d361a979a3f005bb867366b9a679fb7b46c2f2bbd67f69ac6dad04d/akgentic_tool-1.13.0.tar.gz", hash = "sha256:7c4000fe01ab336989380eaabe660ccd7cf51060a56e9586608ce13427f3171f", size = 1463942, upload-time = "2026-11-26T14:33:52.347Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/0a/99/f75f739cd2d1aa29833cb371e0a49998fd652bebf47467b53f589e509ee2/akgentic_tool-1.12.0-py3-none-any.whl", hash = "sha256:b6dc708976287725f848f5c4f53c98876ec1917b83484c89304a5276a128a47d", size = 729959, upload-time = "2026-10-21T15:12:54.925Z" },
+    { url = "https://files.pythonhosted.org/packages/ca/1a/5ad463d8853cee109a31c500b66614615ce41a9cf1246a44050389345021/akgentic_tool-1.13.0-py3-none-any.whl", hash = "sha256:ea703942680c6a3f42513255d42feddde5eac815309ea9a627990074d929958c", size = 732715, upload-time = "2026-11-26T14:33:50.973Z" },
 ]
 
 [[package]]
@@ -1736,7 +1701,12 @@ name = "meeting-agents"
 version = "0.1.0"
 source = { editable = "agents" }
 dependencies = [
-    { name = "akgentic-framework", extra = ["agent", "catalog"] },
+    { name = "akgentic-agent" },
+    { name = "akgentic-catalog" },
+    { name = "akgentic-core" },
+    { name = "akgentic-llm" },
+    { name = "akgentic-team" },
+    { name = "akgentic-tool" },
     { name = "pydantic" },
 ]
 
@@ -1748,7 +1718,12 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "akgentic-framework", extras = ["agent", "catalog"], specifier = ">=2.19.1" },
+    { name = "akgentic-agent", specifier = ">=1.8.2" },
+    { name = "akgentic-catalog", specifier = ">=2.3.0" },
+    { name = "akgentic-core", specifier = ">=1.5.15" },
+    { name = "akgentic-llm", specifier = ">=2.5.2" },
+    { name = "akgentic-team", specifier = ">=1.13.0" },
+    { name = "akgentic-tool", specifier = ">=1.13.0" },
     { name = "pydantic", specifier = ">=2.9" },
 ]
 
@@ -1786,7 +1761,7 @@ name = "meeting-server"
 version = "0.1.0"
 source = { editable = "server" }
 dependencies = [
-    { name = "akgentic-framework", extra = ["agent", "catalog", "infra"] },
+    { name = "akgentic-infra" },
     { name = "fastapi" },
     { name = "httpx" },
     { name = "meeting-agents" },
@@ -1801,7 +1776,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "akgentic-framework", extras = ["agent", "catalog", "infra"], specifier = ">=2.19.1" },
+    { name = "akgentic-infra", specifier = ">=1.18.1" },
     { name = "fastapi", specifier = ">=0.115" },
     { name = "httpx", specifier = ">=0.27" },
     { name = "meeting-agents", editable = "agents" },

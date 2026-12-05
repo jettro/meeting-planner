@@ -89,6 +89,11 @@ services:
       MEETING_MCP_API_KEY: ${MEETING_MCP_API_KEY:-dev-meeting-mcp-key}
       LOCATION_MCP_API_KEY: ${LOCATION_MCP_API_KEY:-dev-location-mcp-key}
       NOMNOM_MCP_API_KEY: ${NOMNOM_MCP_API_KEY:-dev-nomnom-mcp-key}
+      # Every specialist needs MCP, and akgentic-tool keeps it off unless this
+      # says otherwise: whoever can write an MCP card can run a command in this
+      # container, and /admin/catalog lets any signed-in user write one. Fine
+      # for a local demo; think again before exposing the server.
+      AKGENTIC_MCP_ENABLED: ${AKGENTIC_MCP_ENABLED:-true}
       # The REST APIs, for the platform screen - a different port from the MCP
       # servers, and a different question: is the service itself healthy.
       MEETING_SERVICE_URL: http://meeting-service:8001
@@ -129,7 +134,7 @@ services:
   # file, not the build: upstream reads config.json over its baked-in defaults.
   console:
     build:
-      context: https://github.com/b12consulting/akgentic-frontend.git#${AKGENTIC_CONSOLE_REF:-e82b549f3873f417af615d878bb85c5333e2f831}
+      context: https://github.com/b12consulting/akgentic-frontend.git#${AKGENTIC_CONSOLE_REF:-5c92b1f692bfd677729a786a7b67d6a855e01917}
       dockerfile: frontend.Dockerfile
       args:
         BUILD_MODE: production

@@ -76,7 +76,10 @@ plan-meeting-docker: ## Same, but inside the agents container. Pass ARGS="--titl
 # The server reaches the MCP servers and the three APIs on their published
 # ports when it runs on the host, exactly as a terminal run does. CORS lets in
 # the Vite dev server, which is a different origin by construction.
+# MCP is switched on deliberately: the server's /admin/catalog routes let any
+# signed-in user write an MCP card, and an MCP card can run a command here.
 SERVER_HOST_ENV := $(AGENT_HOST_ENV) \
+                   AKGENTIC_MCP_ENABLED=true \
                    EVENT_STORE_PATH=data/events \
                    WORKSPACES_ROOT=data/workspaces \
                    MEETING_SERVICE_URL=http://localhost:8001 \

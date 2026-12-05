@@ -37,7 +37,7 @@ from akgentic.catalog import YamlEntryRepository
 from akgentic.infra import CommunitySettings, create_app, wire_community
 from akgentic.infra.server.app import server_modules
 from fastapi import FastAPI
-from meeting_agents.bootstrap import apply_env
+from meeting_agents.bootstrap import apply_env, require_mcp
 from meeting_agents.settings import Settings as AgentSettings
 
 from meeting_server.auth import AuthModule, DemoLogin, People, people_from
@@ -91,6 +91,9 @@ def create_meeting_app(settings: ServerSettings | None = None, *, people: People
 
     # Before anything loads a card: the placeholders have to point at values.
     apply_env(agent_settings)
+
+    # The deployment's call, not ours: MCP on means catalog writers can run commands.
+    require_mcp()
 
     # Before the first team binds a workspace.
     configure_memory(settings.workspaces_root, settings.catalog_path)

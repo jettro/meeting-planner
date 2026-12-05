@@ -76,3 +76,21 @@ def test_the_list_of_teams_answers(app):
         response = client.get("/teams")
 
     assert response.status_code == 200
+
+
+def test_the_server_will_not_start_without_mcp(tmp_path, monkeypatch):
+    """akgentic-tool 1.13.0 keeps MCP off by default. The server must not switch
+    it on itself - its catalog routes let anyone signed in write an MCP card - and
+    must not start half-wired either, with every specialist failing in `on_start`."""
+    from akgentic.tool.mcp.mcp import MCP_ENABLED_ENV
+    from meeting_agents.bootstrap import MCPConfigurationError
+
+    monkeypatch.delenv(MCP_ENABLED_ENV, raising=False)
+    with pytest.raises(MCPConfigurationError, match=MCP_ENABLED_ENV):
+        create_meeting_app(
+            ServerSettings(
+                catalog_path="agents/catalog",
+                event_store_path=tmp_path / "events",
+                workspaces_root=tmp_path / "workspaces",
+            )
+        )

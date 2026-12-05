@@ -4,7 +4,14 @@ version = "0.1.0"
 description = "Akgents agent team that plans meetings through the services' MCP servers"
 requires-python = ">=3.12"
 dependencies = [
-    "akgentic-framework[agent,catalog]>=2.19.1",
+    # Direct sub-packages, not the akgentic-framework meta-package: that one pins
+    # each module exactly (==) and lags behind their own releases.
+    "akgentic-core>=1.5.15",
+    "akgentic-llm>=2.5.2",
+    "akgentic-tool>=1.13.0",
+    "akgentic-agent>=1.8.2",
+    "akgentic-team>=1.13.0",
+    "akgentic-catalog>=2.3.0",
     "pydantic>=2.9",
 ]
 

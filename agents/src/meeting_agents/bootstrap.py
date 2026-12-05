@@ -22,6 +22,7 @@ from typing import Any
 
 from akgentic.catalog import Catalog, YamlEntryRepository, resolve_env_vars, set_allowed_prefixes
 from akgentic.team import TeamCard
+from akgentic.tool.mcp.mcp import MCP_ENABLED_ENV
 from pydantic import BaseModel
 
 from meeting_agents.memory import permit_sharing
@@ -38,6 +39,53 @@ def apply_env(settings: Settings) -> None:
     """
     for key, value in settings.as_catalog_env().items():
         os.environ[key] = value
+
+
+class MCPConfigurationError(RuntimeError):
+    """The process has not switched MCP on, and every specialist needs it."""
+
+
+#: What akgentic-tool counts as "on" (`akgentic/tool/mcp/mcp.py`, `_TRUTHY`).
+_TRUTHY = frozenset({"true", "1", "yes"})
+
+
+def mcp_enabled() -> bool:
+    """Whether `MCPTool` may build a connection in this process."""
+    return os.environ.get(MCP_ENABLED_ENV, "").strip().lower() in _TRUTHY
+
+
+def permit_mcp() -> None:
+    """Switch MCP on for a terminal run.
+
+    Since akgentic-tool 1.13.0, `MCPTool` refuses to connect unless
+    `AKGENTIC_MCP_ENABLED` is true, because whoever can write an MCP card can
+    run a command on the worker (stdio transport). A terminal run reads only the
+    committed YAML, so nobody but the repository writes its cards: unset, it is
+    set. An explicit "no" is respected and fails here, at startup, rather than
+    in each specialist's `on_start`. The server does not call this; see
+    `require_mcp`.
+    """
+    if not os.environ.get(MCP_ENABLED_ENV, "").strip():
+        os.environ[MCP_ENABLED_ENV] = "true"
+        logger.info("%s set to 'true' for the committed catalog", MCP_ENABLED_ENV)
+    require_mcp()
+
+
+def require_mcp() -> None:
+    """Refuse to start without MCP, which every specialist needs.
+
+    The server leaves the decision to whoever deploys it: its `/admin/catalog`
+    routes let any signed-in user create a namespace and write an MCP card in
+    it, so switching MCP on there is a deliberate act. Without it the team
+    would be built half-wired - each specialist fails in `on_start` - so this
+    says so at startup instead.
+    """
+    if not mcp_enabled():
+        raise MCPConfigurationError(
+            f"Every specialist reaches its service over MCP, but {MCP_ENABLED_ENV} is not true. "
+            f"Set {MCP_ENABLED_ENV}=true where writing catalog cards is limited to people "
+            "you trust to run commands on this machine."
+        )
 
 
 def resolve_env_in_place(obj: Any) -> None:
@@ -90,6 +138,7 @@ def load_team_card(settings: Settings, namespace: str = "meeting-planner") -> Te
     # M19); without this its bind fails in `on_start` and the team is built
     # half-wired. The server does the same in `configure_memory`.
     permit_sharing()
+    permit_mcp()
     card = build_catalog(settings).load_team(namespace)
     resolve_env_in_place(card)
     logger.info("loaded team '%s' from %s", card.name, settings.catalog_path)
