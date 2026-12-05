@@ -1239,3 +1239,16 @@ pre.code.tighter { font-size: 21px; line-height: 1.4; }
 .team-clocks .rc-notes { gap: 16px; }
 .team-clocks .rc-notes p { font-size: 25px; }
 .team-clocks .fh-grid { grid-template-columns: 1.3fr 1fr; }
+
+/* Extras: a version on every team (design_versioning.md). */
+.outlives .fh-grid { grid-template-columns: 1.25fr 1fr; }
+.slide.four-changes { padding-top: 88px; }
+.fc-table .sd-head, .fc-table .sd-row { grid-template-columns: 330px 1fr 300px; }
+.fc-table .sd-row b { font-size: 34px; }
+.fc-table .sd-row span { font-size: 29px; }
+.fc-table .sd-row span:nth-child(2) { color: var(--text); }
+.fc-table .sd-row span:last-child { color: #b4371f; }
+.four-changes .takeaway { margin: auto 0 0; }
+.versioned .rc-grid { grid-template-columns: 1.1fr 1fr; }
+.versioned .rc-notes p { font-size: 25px; }
+

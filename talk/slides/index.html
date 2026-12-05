@@ -1667,6 +1667,99 @@ runtime_cfg:
     </aside>
   </section>
 
+  <!-- Extras: a version on every team (docs/design/design_versioning.md, 2026-12-05) -->
+  <section class="slide fail-half outlives" data-q="4 · what do they remember?">
+    <h2>A team outlives its code</h2>
+    <div class="fh-grid">
+      <ol class="fh-saga">
+        <li class="ok step"><b>StartMessage</b><span>each agent's whole card: prompt, tools, model - as class names</span></li>
+        <li class="ok step"><b>the model's history</b><span>with the system prompt it was given</span></li>
+        <li class="ok step"><b>a snapshot</b><span>the state, overwritten on every change</span></li>
+        <li class="undo step"><b>a restore</b><span>rebuilds every agent from its own StartMessage - not from today's catalog</span></li>
+      </ol>
+      <div class="fh-compare">
+        <div class="step"><p class="fh-who">one agent</p><p>one run, one version of the code: it is done before you deploy again</p></div>
+        <div class="step"><p class="fh-who team">a team</p><p>waits for you - an hour, a week. A deploy lands in the middle, and the team comes back on new code with old data</p></div>
+      </div>
+    </div>
+    <p class="takeaway step">A team carries the code it was born with. Every deploy meets old teams.</p>
+    <aside class="notes">
+      What does akgentic store for a team? Its event log. And the first events are not facts but
+      definitions: the StartMessage of each agent holds its whole card - the prompt, the tools,
+      the model, written down as Python class names. Then the model's history, including the
+      system prompt it got, and a snapshot of each agent's state. A restore rebuilds every agent
+      from its own StartMessage, not from the catalog as it is today. So every team carries a
+      private copy of the code it was born with. With one agent that never matters: a run is
+      over in seconds, long before you deploy. A team waits for you - for an approval, for a
+      day - and that is exactly what makes it durable. It also means a deploy lands in the
+      middle of its life. The team comes back on new code, with old data. Event-sourced systems
+      have known this problem for years; with agents it arrives the first time you rename a
+      class.
+    </aside>
+  </section>
+
+  <section class="slide four-changes" data-q="4 · what do they remember?">
+    <h2>Four changes, four ways to break an old team</h2>
+    <div class="sd-table fc-table">
+      <div class="sd-head"><span>you change</span><span>an old team gets</span><span>you see</span></div>
+      <div class="sd-row step"><b>a class moved</b><span>a tool in a list is dropped; anything else skips the whole event</span><span>a warning in the log</span></div>
+      <div class="sd-row step"><b>a field removed</b><span>its value, silently ignored</span><span>nothing</span></div>
+      <div class="sd-row step"><b>a field required</b><span>the event is skipped - a StartMessage skipped is an agent missing</span><span>a warning in the log</span></div>
+      <div class="sd-row step"><b>a prompt changed</b><span>the old prompt, the old tools, the old behaviour</span><span>nothing</span></div>
+    </div>
+    <p class="takeaway step">None of them stops the restore. That is the problem.</p>
+    <aside class="notes">
+      Four kinds of change, and what an old team gets after each - checked in the akgentic code,
+      not guessed. Move or rename a class: if it was one tool in a list, that tool is dropped and
+      the agent comes back without it; anywhere else the whole event is skipped. Remove a field:
+      the stored value is ignored, and nobody is told. Add a required field: the event no longer
+      validates and is skipped - and if that event is a StartMessage, the agent is simply not
+      there after the restore. And the fourth is not a bug at all: change a prompt or add a tool,
+      and the old team keeps the old one, because it carries its own copy. The first three are
+      about reading old data; the fourth is about whether old teams should behave like new ones.
+      What they share: the team restores, the demo looks fine, and the only trace is a warning
+      line - or nothing.
+    </aside>
+  </section>
+
+  <section class="slide retry-config versioned" data-q="4 · what do they remember?">
+    <h2>Write down which version did it</h2>
+    <div class="rc-grid">
+      <pre class="code tight" data-new="5-8">
+# one team, across two releases
+ #1  @Orchestrator  StartMessage
+ #3  @Intake        StartMessage
+     ...
+#19  TeamStarted    1.0.0  created
+#21  TeamStarted    1.0.0  restored
+     ...
+#47  TeamStarted    1.1.0  restored at boot
+      </pre>
+      <div class="cost-notes rc-notes">
+        <p class="step"><b>every start</b>created, restored, revived by a message, a server boot: one stamp. An event belongs to the last stamp before it</p>
+        <p class="step"><b>the server writes it</b>not an agent: while a team restores, its agents' events are kept out of the log</p>
+        <p class="step"><b>a release says it</b>patch: nothing stored changes · minor: old teams still restore · major: the changelog says what happens to them</p>
+      </div>
+    </div>
+    <p class="takeaway step">You can't fix old teams you can't find.</p>
+    <aside class="notes">
+      Every system that stores events or replays workflows ends up with the same first rule:
+      store a version with everything you persist. Event stores keep a version per event;
+      workflow engines like Temporal keep a build id per run. akgentic has none yet, so the
+      planner adds its own: a TeamStarted event, written every time a team starts - created,
+      restored, revived because a message arrived, or brought back when the server boots. Each
+      stamp starts a chapter: every event after it was written by that version. My first try was
+      to let an agent write it when it starts. That works for a new team and fails for a restore:
+      while a team is being restored its agents' events are kept out of the log, so no duplicates
+      are written. So the server writes it, around the one place every start goes through. And
+      the version number itself now says something about old teams: a patch changes nothing that
+      is stored, a minor must still restore old teams, and a major has to say in the changelog
+      what happens to them. Now "which teams are older than 1.1?" is a filter instead of a
+      search through class names - and the next step, changing a card on purpose and restoring
+      a 1.0.0 team, can be tested against real releases.
+    </aside>
+  </section>
+
 </main>
 <script src="anatomy.js"></script>
 <script src="repo.js"></script>
