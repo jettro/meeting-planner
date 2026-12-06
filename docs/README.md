@@ -50,3 +50,4 @@ come from.
 | [`design_docs.md`](design/design_docs.md) | this documentation (W) |
 | [`design_guardrails.md`](design/design_guardrails.md) | guardrails: checks before an agent acts (GR) - the rules built; a `@Guard` agent, and a check on what `@Intake` is asked |
 | [`design_versioning.md`](design/design_versioning.md) | one version for the demo, releases, and a `TeamStarted` stamp on every team (R) |
+| [`design_evolving_teams.md`](design/design_evolving_teams.md) | old teams on new code: upgrading stored events and states as they are read (E) |

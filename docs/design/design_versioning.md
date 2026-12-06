@@ -228,7 +228,8 @@ of each kind:
 Restore the 1.0.0 teams and see what happens. Then try the cheap fixes: a stand-in class left at
 the old path, and a converter keyed on the version in `TeamStarted`. The two "not yet verified"
 items from that doc (dynamic system-prompt parts after a restore, a call to a tool that's gone)
-come along. That is its own design, `design_evolving_teams.md`.
+come along. That is its own design, [`design_evolving_teams.md`](design_evolving_teams.md) (proposed
+2026-12-06).
 
 ## 10. Changelog
 
